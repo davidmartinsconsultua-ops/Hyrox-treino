@@ -1,5 +1,5 @@
-const CACHE='david-hybrid-b18-v44';
-const ASSETS=['./index.html','./discover.js?v=44','./styles.css?v=44','./plan.js?v=44','./core.js?v=44','./features.js?v=44','./training.js?v=44','./manifest.webmanifest?v=5','./icon-192.png?v=5','./icon-512.png?v=5'];
+const CACHE='david-hybrid-b18-v47';
+const ASSETS=['./index.html','./discover.js?v=47','./styles.css?v=47','./plan.js?v=47','./core.js?v=47','./features.js?v=47','./training.js?v=47','./manifest.webmanifest?v=5','./icon-192.png?v=5','./icon-512.png?v=5'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('david-hybrid-b18-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;const u=new URL(r.url);if(ASSETS.some(a=>new URL(a,self.location.href).href===u.href)&&r.mode!=='navigate'){e.respondWith(caches.open(CACHE).then(async c=>(await c.match(r))||fetch(r)));return;}e.respondWith(fetch(r).then(async response=>{if(response.ok){const c=await caches.open(CACHE);await c.put(r,response.clone());}return response;}).catch(async()=>{const c=await caches.open(CACHE);return (await c.match(r))||(r.mode==='navigate'?await c.match('./index.html'):Response.error())||Response.error();}));});
