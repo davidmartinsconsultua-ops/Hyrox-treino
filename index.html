@@ -388,6 +388,31 @@ html body main #progress .v65progress-card .v65metrics{grid-template-columns:rep
 html body main #progress .v65metrics .stat{margin:0!important;min-height:0}
 @media(min-width:560px){html body main #progress .v65progress-card .v65metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+</style><style>
+html body main #v66result{scroll-margin:8px;background:#1d3428!important;border-color:#536f5b!important}
+#v66result .v66top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+#v66result h3{margin:2px 0 6px}
+#v66result .v66figures{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#v66result .v66figures div{flex:1;padding:7px;min-width:76px;background:#16271e;border:1px solid #3c5446;border-radius:8px}
+#v66result .v66figures small,#v66result .v66figures b,#v66result .v66figures strong{display:block}
+#v66result .v66figures small{font-size:10px}
+#v66result .v66figures strong{font-size:20px;line-height:1.15;color:#bbf6ce}
+#v66result .v66figures b{font-size:15px}
+#v66result .v66delta,#v66result .v66saved-msg{color:#b6edc5!important;font-size:12px}
+#v66result .v66saved-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#v66result .v66buttons{display:flex;flex-wrap:wrap;gap:5px}
+#v66result .v66buttons .button{margin:0;min-height:44px}
+#v66result .v66fields{display:grid;grid-template-columns:1.45fr 1fr;gap:7px;margin:4px 0 7px}
+#v66result .v66fields>*{min-width:0}
+#v66result label{display:block;font-weight:650;font-size:12px}
+#v66result input,#v66result textarea{margin:4px 0 0!important;min-height:40px}
+#v66result [aria-invalid=true]{border-color:#ffb5a5!important}
+#v66msg:not(:empty){color:#ffc7ab}
+#races12 .v66history-row .v62raceOpen{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:5px;text-align:left;align-items:center}
+#races12 .v66hist-result{text-align:right}
+#races12 .v66hist-result b{font-size:12px;color:#b8f1ca}
+@media(max-width:350px){#v66result .v66fields{grid-template-columns:1fr}}
+
 </style></head>
 <body><header><div style="max-width:760px;margin:auto"><div class="eyebrow">David Hybrid B18</div><h1>HYROX <span style="color:#62caff">+ CORRIDA</span></h1><p>18 semanas · 108 sessões · até 28 mar 2027</p></div></header>
 <main class="wrap">
@@ -578,7 +603,7 @@ let prog=document.getElementById('progress');let bars=Array.from({length:4},(_,i
 let media=document.getElementById('media');media.insertAdjacentHTML('afterbegin',`<div class="panel"><h2>Notícias em 10 minutos</h2><p>Atalhos para procurar os resumos mais recentes. Confirma a data e a duração antes de ouvir.</p><div class="personalgrid">${[['RTP Notícias','RTP notícias resumo hoje Portugal mundo 10 minutos'],['SIC Notícias','SIC notícias resumo hoje'],['Rádio Observador','Observador notícias resumo diário'],['História de Portugal','história de Portugal curiosidades 10 minutos'],['Cultura geral','cultura geral ciência história português 10 minutos']].map(([n,q])=>`<a class="button secondary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">${n}</a>`).join('')}<a class="button secondary" target="_blank" rel="noopener" href="https://open.spotify.com/search/notícias%20Portugal">Spotify notícias</a></div></div>`);personalTick();}
 const personalOldRender=render;render=function(){personalOldRender();personalDecor()};
 const quick=document.createElement('div');quick.id='quickclock';quick.hidden=true;quick.innerHTML='<b id="quicktime">00:00:00</b><button class="button secondary" id="quickpause" onclick="state.gymTimer?.start===null?gymStart():gymPause();personalTick()">Pausa</button><button class="button" onclick="gymEnd()">Terminar</button>';document.body.append(quick);const dlg=document.createElement('dialog');dlg.id='personalSummary';document.body.append(dlg);render();setInterval(personalTick,250);
-let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;});const install=document.createElement('button');install.className='button secondary';install.textContent='Instalar app';install.onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null}else alert('No Chrome: menu ⋮ → Adicionar ao ecrã principal / Instalar aplicação.');};document.querySelector('header').append(install);if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js?v=65').catch(console.warn);
+let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;});const install=document.createElement('button');install.className='button secondary';install.textContent='Instalar app';install.onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null}else alert('No Chrome: menu ⋮ → Adicionar ao ecrã principal / Instalar aplicação.');};document.querySelector('header').append(install);if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js?v=66').catch(console.warn);
 
 const b18=()=>state.b18 ||= {shift:{},water:{},goals:[],raceResult:'',loads:{}};
 function shiftFor(d){let n=Math.round((Date.parse(d)-Date.parse('2026-12-01'))/86400000);if(n<0)return ['—',''];let a=[['🌙 Noite','00h–08h'],['☀ Manhã','08h–16h'],['🌇 Tarde','16h–00h'],['● Folga','']];return a[Math.min(3,Math.floor(n%10/2))];}
@@ -1028,7 +1053,7 @@ v12raceDraw=function(){
 };
 raceEdit=-2;
 v59migrate();
-const v58render=render;render=function(){v58render();if(tab==='progress')v58progress();if(tab==='races12')v12raceDraw();if(tab==='settings'||tab==='dashboard')document.querySelectorAll('#'+tab+' small,#'+tab+' p,#'+tab+' button').forEach(n=>{if(!n.children.length)n.textContent=n.textContent.replace(/Versão\s+\d+/g,'Versão 65').replace(/\bV\d+\b/g,'V65')})};render();
+const v58render=render;render=function(){v58render();if(tab==='progress')v58progress();if(tab==='races12')v12raceDraw();if(tab==='settings'||tab==='dashboard')document.querySelectorAll('#'+tab+' small,#'+tab+' p,#'+tab+' button').forEach(n=>{if(!n.children.length)n.textContent=n.textContent.replace(/Versão\s+\d+/g,'Versão 66').replace(/\bV\d+\b/g,'V66')})};render();
 const V60RACE={
  lousa:{tag:'PROVA B · TRAIL',km:'~13 km',gain:'~600 m D+',limit:'6 h',surface:'Trilho · partida e meta na Sede do Grupo Desportivo de Lousa, Rua Heróis do Ultramar, Loures.',grade:'Inclinação em %, descida acumulada, perfil e GPX ainda não publicados. Os 600 m são subida acumulada, não a inclinação.',aid:[['Percurso','Abastecimento sólido e líquido; número e quilómetros dos postos do K13 ainda não publicados.'],['Meta','Abastecimento final previsto.'],['Entre postos','Prova em semi-autossuficiência. Leva água suficiente e o teu recipiente reutilizável para reabastecer; não há copos descartáveis.']],log:[['07h00','Abertura anunciada do secretariado. Os detalhes completos do levantamento do dorsal ainda devem ser confirmados.'],['09h00','Partida do Trail Curto. Dorsal visível à frente. Leva telemóvel e alfinetes ou porta-dorsal; a organização não fornece alfinetes.']],strategy:['Usa o esforço (5–6/10), não o ritmo de estrada. Caminha nas rampas íngremes e desce com controlo.','Testa previamente calçado, hidratação e o que vais comer. Não dependas de um posto a um quilómetro específico.'],plan:[50,51,52,53,54,55],check:['Confirmar levantamento do dorsal','Levar recipiente reutilizável e água','Preparar calçado de trail e roupa para o tempo','Levar telemóvel e alfinetes ou porta-dorsal'],links:[['Página oficial','https://www.trilhoperdido.com/evento/lousa-mountain-trail-2027'],['Regulamento oficial','https://www.trilhoperdido.com/admin/upload/ficheiros/ficheirosMultimedia/regulamento-lousa-mountain-trail-2027.pdf']]},
  cascais:{tag:'PROVA-ALVO · ESTRADA',km:'10 km',gain:'~58 m D+',limit:'2 h',surface:'Estrada. Partida no Passeio Dom Luís I, na Baía de Cascais; retorno junto ao Forte de São Jorge de Oitavos; chegada na Marina de Cascais.',grade:'D+ estimado pelo mapa ligado pela organização (57,9 m); ponto mais alto ~36 m. Inclinação máxima em % não confirmada.',aid:[['Km 2,5','Posto oficial.'],['Km 7,3','Posto oficial.'],['Meta','Abastecimento final.']],log:[['4–6 fevereiro · 10h00–18h00','Kit no Hovionne Atrium da Nova SBE, em Carcavelos. Leva confirmação de inscrição e identificação. Para inscrição regular, não contes levantar o kit no dia.'],['07h30–12h00','Bengaleiro na Cidadela.'],['08h30','Partida dos 10 km. Confirma o bloco no teu dorsal.']],strategy:['38:00 exige média de 3:48/km. Começa controlado, estabiliza pelo esforço e não tentes recuperar segundos de uma só vez numa subida.','As duas folgas pós-prova já estão no plano: descanso dias 8 e 9 e retoma gradual no dia 10.'],plan:[71,72,73,74,75,76],check:['Levantar kit na Nova SBE','Confirmar bloco e dorsal','Preparar sapatilhas e roupa','Planear o trajeto até à Baía de Cascais'],links:[['Programa oficial','https://meiamaratonadecascais.pt/site/?ln=pt&local=info'],['Regulamento oficial','https://meiamaratonadecascais.pt/site/?local=regulations'],['Mapa do percurso','https://www.mapmyrun.com/routes/view/5883058870']]}
@@ -1087,7 +1112,7 @@ function v60menuRows(query=''){const q=v59clean(query.trim());const html=V60MENU
 function v60menuDraw(){const e=v12el('extra');e.innerHTML=v60title('TODAS AS ÁREAS','Mais','Encontra rapidamente o que procuras.')+`<label class="small muted" for="v60search">Pesquisar na app</label><input id="v60search" class="field" type="search" placeholder="Ex.: trail, HYROX, despesas…" oninput="v60menuRows(this.value)"><div id="v60menulist"></div>`;v60menuRows();}
 function v60dash(){const e=v12el('dashboard'),hero=e.querySelector('.panel');if(!hero)return;
 e.querySelector('.v15short')?.remove();const old=e.querySelector('.race19');if(old)old.remove();
-const name=e.querySelector('.v15head strong');if(name)name.insertAdjacentHTML('beforeend',' <small class="v60label">V65</small>');const a=v12races(),i=a.map((r,i)=>[r,i]).filter(([r])=>r.status==='Inscrito'&&r.date>=shDate()).sort((x,y)=>x[0].date.localeCompare(y[0].date))[0];const [r,idx]=i||[];hero.insertAdjacentHTML('afterend',`<div class="panel v60dash"><small class="v60label">ACESSO RÁPIDO</small><div class="v60actions">${v60btn('calendar','Agenda')}${v60btn('races12','Competições')}${v60btn('v60hyrox','HYROX')}${v60btn('progress','Evolução')}${v60btn('timerplus','Cronómetros')}</div>${r?`<div class="v60next"><div><small>PRÓXIMA PROVA</small><b>${esc(r.name)}</b><span>${v60fmtDate(r.date)}${r.time?' · '+esc(r.time):''}</span></div><button class="button secondary" onclick="v60raceOpen(${idx})">Ver ficha</button></div>`:''}</div>`);}
+const name=e.querySelector('.v15head strong');if(name)name.insertAdjacentHTML('beforeend',' <small class="v60label">V66</small>');const a=v12races(),i=a.map((r,i)=>[r,i]).filter(([r])=>r.status==='Inscrito'&&r.date>=shDate()).sort((x,y)=>x[0].date.localeCompare(y[0].date))[0];const [r,idx]=i||[];hero.insertAdjacentHTML('afterend',`<div class="panel v60dash"><small class="v60label">ACESSO RÁPIDO</small><div class="v60actions">${v60btn('calendar','Agenda')}${v60btn('races12','Competições')}${v60btn('v60hyrox','HYROX')}${v60btn('progress','Evolução')}${v60btn('timerplus','Cronómetros')}</div>${r?`<div class="v60next"><div><small>PRÓXIMA PROVA</small><b>${esc(r.name)}</b><span>${v60fmtDate(r.date)}${r.time?' · '+esc(r.time):''}</span></div><button class="button secondary" onclick="v60raceOpen(${idx})">Ver ficha</button></div>`:''}</div>`);}
 const V60AREA={nutrition:['NUTRIÇÃO','Escolhe pelo tempo que falta até treinar; guarda as refeições completas para quando tiveres mais tempo.'],recovery12:['RECUPERAÇÃO','Usa sono, dores e energia para decidir se manténs ou alivias a sessão.'],diaryplus:['DIÁRIO','Regista o que correu bem e o que ajustarias na próxima sessão.'],shoes:['EQUIPAMENTO','Vê a rotação e os quilómetros por par antes de somares novos registos.'],expenses:['DESPESAS','Inscrições e material num único total anual.'],find13:['PROVAS EM LISBOA','Consulta as fontes e confirma os detalhes com a organização.'],settings:['DEFINIÇÕES','Exporta uma cópia antes de atualizar ou mudar de equipamento.'],archive:['ARQUIVO','Consulta e exporta semanas sem mexer nos treinos atuais.'],timerplus:['CRONÓMETRO','Escolhe o modo e inicia quando estiveres pronto.'],tools:['REGISTOS','Consulta e guarda testes sem iniciar uma sessão.'],wellness:['MOBILIDADE','Sessões complementares sem acrescentar intensidade ao plano.'],music12:['SPOTIFY','Playlists para abrir diretamente no Spotify.'],video12:['YOUTUBE','Vídeos de treino, corrida e aprendizagem.'],news12:['NOTÍCIAS','Notícias e fontes para consulta.'],cultureplus:['CULTURA GERAL','Perguntas e respostas à tua velocidade.'],media:['SUGESTÕES','Conteúdos para veres quando tiveres tempo.']};
 const v60render=render;
 render=function(){
@@ -1553,7 +1578,7 @@ function v62menuList(q=''){
   return `<details class="v62fold" ${v62menuOpen[k]?'open':''} ontoggle="v62menuOpen['${k}']=this.open"><summary><b>${t}</b><small>${a.length} áreas</small><span aria-hidden="true">⌄</span></summary><div class="v62tilelist">${rows}</div></details>`;
  }).join('')||'<p class="v62empty">Não encontrei esse menu. Experimenta «provas», «material» ou «treino».</p>';
 }
-v60menuDraw=function(){const e=v12el('extra');e.innerHTML=`<div class="v62top"><h2>Mais</h2><small>V65</small></div><div class="v62search"><label class="v62sr" for="v60search">Pesquisar na app</label><input id="v60search" class="field" type="search" autocomplete="off" placeholder="Pesquisar na app" value="${esc(v62menuQuery)}" oninput="v62menuList(this.value)"><button id="v62clear" class="button secondary" onclick="v12el('v60search').value='';v62menuList('');v12el('v60search').focus()" aria-label="Limpar pesquisa">×</button></div><p id="v62menuresults" class="small muted" aria-live="polite"></p><div id="v62menulist"></div>`;v62menuList(v62menuQuery);};
+v60menuDraw=function(){const e=v12el('extra');e.innerHTML=`<div class="v62top"><h2>Mais</h2><small>V66</small></div><div class="v62search"><label class="v62sr" for="v60search">Pesquisar na app</label><input id="v60search" class="field" type="search" autocomplete="off" placeholder="Pesquisar na app" value="${esc(v62menuQuery)}" oninput="v62menuList(this.value)"><button id="v62clear" class="button secondary" onclick="v12el('v60search').value='';v62menuList('');v12el('v60search').focus()" aria-label="Limpar pesquisa">×</button></div><p id="v62menuresults" class="small muted" aria-live="polite"></p><div id="v62menulist"></div>`;v62menuList(v62menuQuery);};
 const v62raceClass=(x,today)=>x.date<today||x.status==='Concluído'?'Histórico':x.status==='Planeado'?'Planeadas':'Próximas';
 function v62setRaceView(t){if(V62RACEVIEWS.includes(t)){v62raceView=t;v62raceQuery='';v12raceDraw();v12el('races12').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});}}
 function v62editLink(i,x){return `<button class="button secondary v62raceEdit" aria-label="Editar ${esc(x.name)}" onclick="v59edit(${i})">Editar</button>`;}
@@ -1590,7 +1615,7 @@ render=function(){v62renderBase();if(tab==='races12')v12raceDraw();if(tab==='ext
 
 render();
 
-/* V65: nutrition hub. Meal/checklist data is local, independent of workout records. */
+/* V66: nutrition hub. Meal/checklist data is local, independent of workout records. */
 const V63N_TABS=[['today','Hoje'],['pre','Pré'],['post','Pós'],['plan','Plano'],['shop','Compras']];
 const V63N_GROUPS=['Fruta e legumes','Pão, cereais e acompanhamentos','Proteína e laticínios','Outros'];
 const V63N_ITEMS={
@@ -1819,7 +1844,7 @@ render=function(){
  }
 };
 
-/* V65: quick calendar with independent shift colour and activity marker. */
+/* V66: quick calendar with independent shift colour and activity marker. */
 function v63AgendaShift(d){
  const raw=actualShift(d).map(s=>String(s||'').trim()).filter(Boolean).join(' ');
  const kind=['Noite','Manhã','Tarde','Folga'].find(s=>raw.includes(s))||'Sem turno';
@@ -1883,7 +1908,7 @@ v12agenda=function(){
  ${soon.length?`<div class="panel v63a-panel v63a-soon"><h3>Próximas provas</h3>${soon.map(({r,i})=>`<button type="button" class="v63a-jump" onclick="v61agendaRace(${i})" aria-label="${esc('Ir para '+r.name+' no calendário')}"><span>${esc(v60fmtDate(r.date))}</span><b>${esc(r.name)}</b><span aria-hidden="true">›</span></button>`).join('')}</div>`:''}</div>`;
 };
 
-/* V65: layout and controls for the standalone timer. Keep the existing timer engine. */
+/* V66: layout and controls for the standalone timer. Keep the existing timer engine. */
 const V63HT_HINT={
  'AMRAP':'Faz o máximo de rondas dentro do tempo definido.',
  'For Time':'Cronómetro crescente. Limite 00:00 deixa o tempo livre.',
@@ -1959,7 +1984,7 @@ function v63dashboard(){
  }).join('');
  const todayFmt=new Intl.DateTimeFormat('pt-PT',{weekday:'short',day:'numeric',month:'long'}).format(new Date(today+'T12:00:00'));
  e.innerHTML=`<div class="v62top v63d-head"><div><h2>David Hybrid B18</h2><p class="small muted">${esc(todayFmt)} · ${esc(a.filter(Boolean).join(' '))}</p></div><button class="button secondary" aria-label="Definições" onclick="go('settings')">${v15icon('settings')}</button></div>
- <article class="panel v63d-workout"><div class="v63d-line"><small class="v63d-label">TREINO DE HOJE</small><span class="v63d-version">V65</span></div><h3>${esc(p?.title||'Sem treino programado')}</h3>${p?`<p class="muted small">${esc(p.subtitle)}</p>`:''}<div class="v60actions">${action}</div></article>
+ <article class="panel v63d-workout"><div class="v63d-line"><small class="v63d-label">TREINO DE HOJE</small><span class="v63d-version">V66</span></div><h3>${esc(p?.title||'Sem treino programado')}</h3>${p?`<p class="muted small">${esc(p.subtitle)}</p>`:''}<div class="v60actions">${action}</div></article>
  ${cards?`<div class="v63d-races"><div class="v63d-line"><h3>As tuas provas</h3><button class="button secondary" onclick="go('races12')">Competições</button></div>${cards}</div>`:''}
  <div class="v63d-shortcuts" aria-label="Acesso rápido">${[['nutrition','Nutrição'],['v60hyrox','HYROX'],['timerplus','Cronómetros'],['wellness','Mobilidade']].map(([id,t])=>`<button class="button secondary" onclick="go('${id}')">${v62ico(id)}<span>${t}</span></button>`).join('')}</div>
  <details class="panel v63d-cycle"><summary><b>Ciclo atual</b><span>Dia ${stats.i+1}/10</span></summary><div class="v63d-stats">${[[v58num(stats.a.km),'km'],[Math.round(stats.a.ms/60000)+' min','Tempo'],[done,'Concluídos']].map(([v,n])=>`<div><b>${v}</b><small>${n}</small></div>`).join('')}</div>${v60btn('cycle13','Relatório do ciclo')}</details>`;
@@ -1999,7 +2024,7 @@ v61consult=function(e,p){
 const v63homeRender=render;
 render=function(){v63homeRender();if(tab==='dashboard')v63dashboard();if(tab==='home')v12el('home')?.querySelectorAll('p.small').forEach(x=>{if(x.textContent.startsWith('Tempo da sessão inclui o aquecimento quando iniciado no cronómetro geral.'))x.remove();});};
 
-/* V65: shared workout presentation, separate from the plan and session state. */
+/* V66: shared workout presentation, separate from the plan and session state. */
 const v64days={
  lousa:{from:'2027-01-14',to:'2027-01-21',name:'Lousa Mountain Trail',lead:'Prova secundária · esforço 5–6/10, sem ritmo fixo no trilho.',labels:['Descanso','Ativação opcional','Descanso total','Prova','Descanso pós-trail','Retoma opcional','Corrida fácil','Técnica HYROX leve']},
  cascais:{from:'2027-02-04',to:'2027-02-10',name:'10 km de Cascais',lead:'Prova-alvo · 38:00 (3:48/km de média).',labels:['Descanso','Ativação opcional','Descanso total','Prova','Descanso','Descanso','Retoma gradual']}
@@ -2102,7 +2127,7 @@ personalTick=function(){v64tickBase();const q=v12el('quickclock');if(q&&tab==='h
 const v64renderBase=render;
 render=function(){v64renderBase();if(tab==='home'){const e=v12el('home');e.querySelector(':scope > .v60actions')?.querySelector('button[onclick^="v60raceOpen("]')?.parentElement.remove();v12el('quickclock').hidden=true;}};
 
-/* V65: consistent routes and clearer presentation. The PLAN and log schema stay unchanged. */
+/* V66: consistent routes and clearer presentation. The PLAN and log schema stay unchanged. */
 const V65_LABELS={
  calendar:['O teu calendário','Agenda','Turnos, treinos e provas'],
  progress:['Os teus registos','Evolução','Consulta o que fizeste e compara os treinos.'],
@@ -2122,7 +2147,7 @@ const V65_LABELS={
  news12:['Descobrir','Notícias','Consulta as fontes por tema.'],
  cultureplus:['Descobrir','Cultura geral','Perguntas do dia com resposta e explicação.'],
  archive:['Os teus registos','Arquivo semanal','Consulta e exporta semanas do teu plano.'],
- settings:['Aplicação · V65','Definições','Gerir os teus dados e a instalação da app.'],
+ settings:['Aplicação · V66','Definições','Gerir os teus dados e a instalação da app.'],
  discover13:['Descobrir','Descobrir','Conteúdos para os teus momentos livres.']
 };
 const V65_QUI=$=>document.querySelector($);
@@ -2289,7 +2314,7 @@ async function v65checkVersion(){
  try{
   const reg=await navigator.serviceWorker?.getRegistration();if(!reg)throw Error('offline unavailable');
   await reg.update();
-  m.textContent=reg.installing||reg.waiting||!reg.active?.scriptURL.endsWith('v=65')?'Há uma atualização a preparar. Volta a abrir a app daqui a pouco.':'Não foi detetada uma atualização nesta verificação.';
+  m.textContent=reg.installing||reg.waiting||!reg.active?.scriptURL.endsWith('v=66')?'Há uma atualização a preparar. Volta a abrir a app daqui a pouco.':'Não foi detetada uma atualização nesta verificação.';
  }catch{m.textContent='Não consegui verificar a versão. Confirma a ligação e tenta de novo.';}
  finally{btn.disabled=false;}
 }
@@ -2304,7 +2329,7 @@ function v65settings(e){
  e.insertAdjacentHTML('afterbegin',v65title('settings',v65back()));
  if(data)e.querySelector('.v65mast').after(data);
  if(screen&&data)data.after(screen);
- const update=`<article class="panel v65update"><h3>Versão e atualização</h3><div class="v65section-head"><p class="muted small">Versão 65</p><button class="button secondary" id="v65-check-update" onclick="v65checkVersion()">Procurar atualização</button></div><p class="small" role="status" id="v65-version-msg"></p></article>`;
+ const update=`<article class="panel v65update"><h3>Versão e atualização</h3><div class="v65section-head"><p class="muted small">Versão 66</p><button class="button secondary" id="v65-check-update" onclick="v65checkVersion()">Procurar atualização</button></div><p class="small" role="status" id="v65-version-msg"></p></article>`;
  e.insertAdjacentHTML('beforeend',update);e.append(details);
 }
 function v65racePage(){
@@ -2362,6 +2387,101 @@ render=function(){
   if(tab==='cycle13')nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='dashboard'));
   nav.setAttribute('aria-label','Navegação principal');
   nav.querySelectorAll('button').forEach(button=>{if(button.classList.contains('active'))button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+ }
+};
+
+/* V66: one result per race, stored with that race and included in app backups. */
+const v66seconds=s=>{
+ const x=String(s??'').trim();
+ if(!/^(?:\d{1,4}:[0-5]\d|\d{1,3}:[0-5]\d:[0-5]\d)$/.test(x))return 0;
+ const n=v59seconds(x);return n>0&&n<=3599999?n:0;
+};
+function v66time(n){
+ const h=Math.floor(n/3600),m=Math.floor(n/60)%60,s=String(n%60).padStart(2,'0');
+ return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s;
+}
+const v66data=r=>r.result66&&Number.isInteger(r.result66.seconds)&&r.result66.seconds>0&&r.result66.seconds<=3599999?r.result66:null;
+function v66pace(r,seconds){
+ if(!seconds||!['Estrada','Trail','Pista'].includes(r.type))return '';
+ const km=v59km(r);if(!Number.isFinite(km)||km<=0)return '';
+ const perKm=Math.round(seconds/km);
+ return perKm>=120&&perKm<=7200?v66time(perKm)+'/km':'';
+}
+function v66goal(r,seconds){
+ const g=v66seconds(r.goal);if(!g||!seconds)return '';
+ const diff=seconds-g;
+ return !diff?'Atingiste a meta de '+v66time(g):v66time(Math.abs(diff))+(diff>0?' acima da meta de ':' abaixo da meta de ')+v66time(g);
+}
+function v66resultMark(r){
+ const x=v66data(r),seconds=x?.seconds||v66seconds(r.result);
+ return seconds?v66time(seconds):String(r.result||'').trim();
+}
+function v66toggle(on){
+ const r=v12races()[v60which],card=v12el('v66result');
+ if(!r||!card)return;
+ card.innerHTML=v66resultBody(r,on);
+ if(on)v12el('v66time')?.focus({preventScroll:true});else card.querySelector('[data-v66result-button]')?.focus({preventScroll:true});
+}
+function v66resultBody(r,on){
+ const x=v66data(r),prev=r.result||'',secs=x?.seconds||v66seconds(prev),result=v66resultMark(r),p=v66pace(r,secs),g=v66goal(r,secs),pos=x?.position;
+ let headline=`<div class="v66top"><div><p class="v65eyebrow">O teu registo</p><h3>Resultado da prova</h3></div>${result?v65Badge('Registado','done'):''}</div>`;
+ if(on)return headline+`<form onsubmit="v66save(event)" class="v66form" novalidate>
+ <div class="v66fields"><div><label for="v66time">Tempo final <span aria-hidden="true">*</span></label><input id="v66time" type="text" aria-required="true" aria-describedby="v66time-help v66msg" placeholder="Ex.: 38:00 ou 1:27:35" maxlength="9" value="${secs?v66time(secs):''}" required><small id="v66time-help">MM:SS ou H:MM:SS. Usa o tempo de chip, se o tiveres.</small></div>
+ <div><label for="v66pos">Lugar geral (opcional)</label><input id="v66pos" type="text" inputmode="numeric" placeholder="Ex.: 42" maxlength="7" value="${Number.isInteger(pos)&&pos>0?pos:''}"></div></div>
+ <label for="v66note">Notas da prova (opcional)</label><textarea id="v66note" maxlength="500" rows="2" placeholder="O que correu bem ou o que mudavas?">${esc(x?.note||(prev&&!v66seconds(prev)?prev:''))}</textarea>
+ <p id="v66msg" role="status" class="small"></p>
+ <div class="v66buttons"><button class="button" type="submit">Guardar resultado</button><button class="button secondary" type="button" onclick="v66toggle(false)">Cancelar</button></div></form>`;
+ if(!result)return headline+`<p class="muted small">Depois da prova, guarda aqui o teu tempo. Fica no Histórico das Competições.</p><button class="button" data-v66result-button onclick="v66toggle(true)">Registar resultado</button>`;
+ const approximate=r.type==='Trail';
+ return headline+`<div class="v66figures"><div><small>Tempo final</small><strong>${esc(result)}</strong></div>
+ ${p?`<div><small>${approximate?'Ritmo aprox.':'Ritmo médio'}</small><b>${esc(p)}</b></div>`:''}
+ ${pos?`<div><small>Lugar geral</small><b>${String(pos)}.º</b></div>`:''}</div>
+ ${g?`<p class="v66delta">${esc(g)}</p>`:''}${x?.note?`<p class="v66saved-note"><b>Notas:</b> ${esc(x.note)}</p>`:''}
+ <div class="v66buttons"><button class="button secondary" data-v66result-button onclick="v66toggle(true)">Editar resultado</button><button class="button secondary" onclick="v66history()">Ver histórico</button></div>`;
+}
+function v66history(){v62raceView='Histórico';v62raceQuery='';raceEdit=-2;go('races12');}
+function v66save(ev){
+ ev.preventDefault();const race=v12races()[v60which];if(!race)return;
+ const time=v12el('v66time'),p=v12el('v66pos'),message=v12el('v66msg'),seconds=v66seconds(time.value),raw=p.value.trim(),position=raw?Number(raw):null;
+ if(!seconds){message.textContent='Indica um tempo válido, por exemplo 38:00 ou 1:27:35.';time.setAttribute('aria-invalid','true');time.focus();return;}
+ time.removeAttribute('aria-invalid');
+ if(raw&&(!/^\d{1,7}$/.test(raw)||!Number.isInteger(position)||position<1)){message.textContent='Indica um lugar inteiro maior do que zero, ou deixa o campo vazio.';p.setAttribute('aria-invalid','true');p.focus();return;}
+ p.removeAttribute('aria-invalid');
+ const before={...race};
+ race.result66={seconds,position,note:v12el('v66note').value.trim().slice(0,500)};
+ race.result=v66time(seconds);race.status='Concluído';
+ try{save();}catch{Object.assign(race,before);if(!('result66' in before))delete race.result66;message.textContent='Não consegui guardar neste navegador. Mantive os dados anteriores.';return;}
+ v62raceView='Histórico';v62raceQuery='';v60raceDraw();
+ const card=v12el('v66result');card?.insertAdjacentHTML('beforeend','<small role="status" class="v66saved-msg">Resultado guardado no Histórico.</small>');card?.querySelector('[data-v66result-button]')?.focus({preventScroll:true});
+}
+const v66raceBase=v60raceDraw;
+v60raceDraw=function(){
+ v66raceBase();const e=v12el('v60race'),r=v12races()[v60which],mount=e.querySelector('.v60metrics')||e.querySelector('.v65mast');
+ if(mount&&r)mount.insertAdjacentHTML('afterend',`<article id="v66result" class="panel">${v66resultBody(r,false)}</article>`);
+};
+const v66raceFormBase=v59raceForm;
+v59raceForm=function(a){
+ const r=a[raceEdit];let out=v66raceFormBase(a);
+ if(!r)return out;
+ const copy=field('r12result','Resultado (opcional)','text',r.result||'');
+ out=out.replace(copy,`<input type="hidden" id="r12result" value="${esc(r.result||'')}"><p class="small muted">O resultado regista-se na ficha da prova.</p>`);
+ if(v66data(r))out=out.replace('<select id="r12status">','<select id="r12status" disabled aria-label="Estado: concluído com resultado">');
+ return out;
+};
+const v66historyRowBase=v62raceSmall;
+v62raceSmall=function(r,i){
+ if(v62raceView!=='Histórico')return v66historyRowBase(r,i);
+ const seconds=v66data(r)?.seconds||v66seconds(r.result),p=v66pace(r,seconds),result=v66resultMark(r);
+ return `<div class="v62raceRow v66history-row"><button class="v62raceOpen" aria-label="Ver ficha de ${esc(r.name)}" onclick="v60raceOpen(${i})"><span><b>${esc(r.name)}</b><small>${v62meta(r)}</small></span><span class="v66hist-result"><b>${esc(result||'Sem resultado')}</b>${p?`<small>${esc(p)}</small>`:''}</span></button>${v62editLink(i,r)}</div>`;
+};
+const v66dashboardBase=v63dashboard;
+v63dashboard=function(){
+ v66dashboardBase();
+ const e=v12el('dashboard');
+ for(const card of e.querySelectorAll('.v65racecard')){
+  const index=Number(card.getAttribute('onclick')?.match(/\((\d+)\)/)?.[1]),r=v12races()[index],x=r&&v66resultMark(r);
+  if(!x)continue;
+  const fact=card.querySelector('.v65racefact');if(fact)fact.textContent='Resultado: '+x;
  }
 };
 
