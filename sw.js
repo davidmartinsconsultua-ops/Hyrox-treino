@@ -1,4 +1,4 @@
-const CACHE='david-hybrid-b18-v69';
+const CACHE='david-hybrid-b18-v71';
 const APP=new URL(self.registration.scope);
 const START=new URL('index.html',APP).href;
 const ASSETS=new Set([START,...['manifest.webmanifest','icon-192.png','icon-512.png'].flatMap(x=>[x,x+'?v=5']).map(x=>new URL(x,APP).href)]);
