@@ -555,7 +555,7 @@ html body main #v66result{scroll-margin:8px;background:#1d3428!important;border-
 </style><style id="v70-partial">
 #home .v70-series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:9px 0;padding:7px 8px;border:1px solid var(--line);border-radius:8px}
 #home .v70-series span,#home .v70actual{color:#b4edca;font-size:13px;font-weight:650}#home .v70-series .button{width:auto;min-height:44px;margin:0;padding:5px 9px}
-</style><meta name="hybrid-version" content="71">
+</style><meta name="hybrid-version" content="72">
 <style id="v71-polish">
 #nutrition .v68n-quick button{min-height:48px}#nutrition .v68n-quick b{font-size:.92rem}#nutrition .v68n-quick small{display:block;color:var(--muted)}
 #cultureplus .panel h3{line-height:1.35;margin-bottom:.6em}
@@ -564,7 +564,51 @@ html body main #v66result{scroll-margin:8px;background:#1d3428!important;border-
 #extra #more68-content .v62tile:focus-visible,#timerplus .button:focus-visible,#cultureplus .button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #timerplus .v63ht-actions .button{min-height:44px}
 @media (max-width:380px){#extra .v62tileText small{line-height:1.3}#nutrition .v68n-quick{gap:5px}}
-</style></head>
+</style><style>
+html body main #progress{--v72e-accent:#a1efbf;--v72e-line:#34473f;--v72e-muted:#a9bcb0;--v72e-text:#eff8f2;padding:1px clamp(2px,1.65vw,7px) 0;color:var(--v72e-text)}
+html body main #progress .v72e-intro{padding:1px 0 11px}
+html body main #progress .v72e-stamp{color:var(--v72e-accent);font-size:10px;font-weight:800;letter-spacing:1.55px;text-transform:uppercase;margin:0 0 17px!important}
+html body main #progress .v72e-intro h2{color:var(--v72e-text);font-size:32px!important;line-height:1!important;letter-spacing:-.96px;margin:0!important}
+html body main #progress .v72e-sub{font-size:14px;color:var(--v72e-muted);line-height:1.25;margin:7px 0 0!important}
+html body main #progress .v72e-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:6px 0 0;border-bottom:1px solid var(--v72e-line);text-align:center}
+html body main #progress .v72e-tabs button{border:0!important;border-bottom:2px solid transparent!important;box-shadow:none!important;border-radius:0!important;background:none!important;color:var(--v72e-muted)!important;min-height:44px!important;min-width:0!important;padding:8px 2px!important;font-size:14px!important;font-weight:400!important}
+html body main #progress .v72e-tabs button[aria-pressed=true]{color:var(--v72e-accent)!important;border-bottom-color:var(--v72e-accent)!important;font-weight:750!important}
+html body main #progress .v72e-period,html body main #progress .v72e-section{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html body main #progress .v72e-period{margin:12px 0 8px}
+html body main #progress .v72e-section{margin:14px 0 4px;min-height:32px}
+html body main #progress :is(.v72e-period,.v72e-section)>h3{margin:0!important;color:var(--v72e-text);font-size:17px!important;line-height:1.2;letter-spacing:-.22px}
+html body main #progress .v72e-choice{position:relative;display:flex;align-items:center}
+html body main #progress .v72e-choice select{appearance:none;-webkit-appearance:none;width:auto!important;min-width:68px;min-height:36px!important;border:1px solid var(--v72e-line)!important;border-radius:8px!important;color:var(--v72e-accent)!important;background:none!important;padding:5px 25px 5px 8px!important;margin:0!important;font-size:13px!important}
+html body main #progress .v72e-choice svg{position:absolute;right:7px;width:13px;height:13px;color:var(--v72e-accent);pointer-events:none}
+html body main #progress .v72e-choice option{color:#eff8f2;background:#172520}
+html body main #progress .v72e-overview{background:radial-gradient(ellipse at 98% -30%,#2d523e 0%,transparent 73%),#172821;border:1px solid #416252;border-radius:19px;padding:15px}
+html body main #progress .v72e-tag{color:var(--v72e-accent)!important;font-size:10px!important;font-weight:800;letter-spacing:1.22px;text-transform:uppercase}
+html body main #progress .v72e-overview>strong{display:block;color:var(--v72e-accent);font-size:39px;font-weight:800;letter-spacing:-1.5px;line-height:1;margin:7px 0 12px}
+html body main #progress .v72e-overview>strong span{font-size:18px;letter-spacing:0}
+html body main #progress .v72e-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #3d584b;padding-top:9px}
+html body main #progress .v72e-metrics>div{padding:0 6px;border-right:1px solid #3d584b;min-width:0}
+html body main #progress .v72e-metrics>div:first-child{padding-left:0}
+html body main #progress .v72e-metrics>div:last-child{border:0}
+html body main #progress .v72e-metrics b{display:block;font-size:17px;color:var(--v72e-text);font-variant-numeric:tabular-nums}
+html body main #progress .v72e-metrics small{font-size:10px!important;color:var(--v72e-muted)!important}
+html body main #progress .v72e-note{font-size:11px;color:var(--v72e-muted);margin:5px 0 1px}
+html body main #progress .v72e-note p{font-size:11px!important;line-height:1.3;margin:0 0 3px!important;color:var(--v72e-muted)!important}
+html body main #progress .v72e-last{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:53px;padding:2px 0 8px;border-bottom:1px solid var(--v72e-line);color:var(--v72e-text)}
+html body main #progress .v72e-last>div{min-width:0}
+html body main #progress .v72e-last p{font-size:12px!important;margin:3px 0 0!important;color:var(--v72e-muted)!important;line-height:1.25}
+html body main #progress .v72e-badge{display:inline-flex;white-space:nowrap;align-items:center;flex:none;border:1px solid #6b5940;border-radius:999px;color:#efd3a1;background:#302a22;font-size:11px;line-height:1.15;padding:6px 8px;font-weight:750}
+html body main #progress .v72e-badge[data-status=complete]{color:var(--v72e-accent);background:#203628;border-color:#416252}
+html body main #progress .v72e-goals>:is(button,div){display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;min-height:40px!important;border:0!important;border-bottom:1px solid var(--v72e-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:14px!important;font-weight:400!important;padding:5px 0!important;color:var(--v72e-text)!important;text-align:left}
+html body main #progress .v72e-goals b{color:var(--v72e-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+html body main #progress .v72e-goals small{font-size:11px!important;color:var(--v72e-muted)!important;font-weight:400}
+html body main #progress .v72e-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;margin-top:3px}
+html body main #progress button.v72e-link{color:var(--v72e-accent)!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;min-height:40px!important;padding:4px 0!important;font-size:12px!important;font-weight:400!important}
+html body main #progress .v72e-actions button.v72e-link{font-size:11px!important}
+html body main #progress #v68RunStatus:empty{display:none}
+html body main #progress .v72e-note+section,html body main #progress .v72e-note+.panel{margin-top:8px!important}
+@media(max-width:350px){html body main #progress{padding-inline:1px}.v72e-metrics b{font-size:15px!important}}
+</style>
+</head>
 <body><header><div style="max-width:760px;margin:auto"><div class="eyebrow">David Hybrid B18</div><h1>HYROX <span style="color:#62caff">+ CORRIDA</span></h1><p>18 semanas · 108 sessões · até 28 mar 2027</p></div></header>
 <main class="wrap">
 <section class="hidden" id="wellness"></section><section class="hidden" id="shifts"></section><section class="hidden" id="extra"></section><section id="dashboard"></section><section class="hidden" id="tools"></section><section id="home"></section><section class="hidden" id="calendar"></section><section class="hidden" id="progress"></section><section class="hidden" id="shoes"></section><section class="hidden" id="settings"></section>
@@ -654,10 +698,10 @@ s+=`<div class="panel"><h2>Registo do treino</h2><label class="small muted">Dura
 document.getElementById('home').innerHTML=s+`<div class="panel" id="livebox"></div><div class="panel"><label>Dificuldade (1–10)</label><input class="field" type="number" min="1" max="10" value="${esc(state.metrics[p.id]?.difficulty||'')}" onchange="metric(${p.id},'difficulty',this.value)"></div>`;renderLive();
 }
 function move(d){if(selected==null){selected=0;}selected=Math.min(PLAN.length-1,Math.max(0,selected+d));week=PLAN[selected].week;render()}
-function mark(id,bi,ei,v){state.done[id+':'+bi+':'+ei]=v;save();render()}
-function finish(id){let p=PLAN[id];p.blocks.forEach((b,bi)=>b.exercises.forEach((_,ei)=>state.done[id+':'+bi+':'+ei]=true));save();render()}
+function mark(id,bi,ei,v){v72PinPlan(PLAN[id]);state.done[id+':'+bi+':'+ei]=v;save();render()}
+function finish(id){let p=PLAN[id];v72PinPlan(p);p.blocks.forEach((b,bi)=>b.exercises.forEach((_,ei)=>state.done[id+':'+bi+':'+ei]=true));save();render()}
 function clearWorkout(id){if(!confirm('Retirar todas as marcas deste treino?'))return;Object.keys(state.done).filter(k=>k.startsWith(id+':')).forEach(k=>delete state.done[k]);save();render()}
-function metric(id,key,v){state.metrics[id]||={};state.metrics[id][key]=v;save()}
+function metric(id,key,v){v72PinPlan(PLAN[id]);state.metrics[id]||={};state.metrics[id][key]=v;save()}
 function note(id,v){state.notes[id]=v;save()}
 function renderCalendar(){
 let s=`<div class="panel"><div class="topline"><h2>Calendário</h2><select class="field" style="width:auto;margin:0" onchange="week=+this.value;render()">${Array.from({length:18},(_,i)=>`<option value="${i+1}" ${week===i+1?'selected':''}>Semana ${i+1} · ${GOALS[i]}</option>`).join('')}</select></div><p class="muted small">Seleciona um treino para o abrir. O descanso é flexível.</p><div class="daygrid">`;
@@ -779,7 +823,7 @@ let prog=document.getElementById('progress');let bars=Array.from({length:4},(_,i
 let media=document.getElementById('media');media.insertAdjacentHTML('afterbegin',`<div class="panel"><h2>Notícias em 10 minutos</h2><p>Atalhos para procurar os resumos mais recentes. Confirma a data e a duração antes de ouvir.</p><div class="personalgrid">${[['RTP Notícias','RTP notícias resumo hoje Portugal mundo 10 minutos'],['SIC Notícias','SIC notícias resumo hoje'],['Rádio Observador','Observador notícias resumo diário'],['História de Portugal','história de Portugal curiosidades 10 minutos'],['Cultura geral','cultura geral ciência história português 10 minutos']].map(([n,q])=>`<a class="button secondary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">${n}</a>`).join('')}<a class="button secondary" target="_blank" rel="noopener" href="https://open.spotify.com/search/notícias%20Portugal">Spotify notícias</a></div></div>`);personalTick();}
 const personalOldRender=render;render=function(){personalOldRender();personalDecor()};
 const quick=document.createElement('div');quick.id='quickclock';quick.hidden=true;quick.innerHTML='<b id="quicktime">00:00:00</b><button class="button secondary" id="quickpause" onclick="state.gymTimer?.start===null?gymStart():gymPause();personalTick()">Pausa</button><button class="button" onclick="gymEnd()">Terminar</button>';document.body.append(quick);const dlg=document.createElement('dialog');dlg.id='personalSummary';document.body.append(dlg);render();setInterval(personalTick,250);
-let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;});const install=document.createElement('button');install.className='button secondary';install.textContent='Instalar app';install.onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null}else alert('No Chrome: menu ⋮ → Adicionar ao ecrã principal / Instalar aplicação.');};document.querySelector('header').append(install);if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js?v=71').catch(console.warn);
+let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;});const install=document.createElement('button');install.className='button secondary';install.textContent='Instalar app';install.onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null}else alert('No Chrome: menu ⋮ → Adicionar ao ecrã principal / Instalar aplicação.');};document.querySelector('header').append(install);if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js?v=72').catch(console.warn);
 
 const b18=()=>state.b18 ||= {shift:{},water:{},goals:[],raceResult:'',loads:{}};
 function shiftFor(d){let n=Math.round((Date.parse(d)-Date.parse('2026-12-01'))/86400000);if(n<0)return ['—',''];let a=[['🌙 Noite','00h–08h'],['☀ Manhã','08h–16h'],['🌇 Tarde','16h–00h'],['● Folga','']];return a[Math.min(3,Math.floor(n%10/2))];}
@@ -1074,11 +1118,11 @@ function objective48(p){let t=p.title;if(/séries|interval|veloc/i.test(t))retur
 const engine33={cache:new Map(),skip:e=>/^(?:Se dormiste|Esforço máximo|Prioridade:|Objetivo |Primeiros |Sem SkiErg|Descanso total|Opcional:|Alternativa:)/i.test(e),rest:e=>/^(?:Descanso:|Recuperação:|\d+(?:[–-]\d+)?\s*(?:s|min)\s+(?:de )?descanso)/i.test(e)};
 function rest33(t){let m=t.match(/(\d+)(?:[–-](\d+))?\s*(s|min)\b/i);return m?+m[1]*(m[3]==='min'?60:1):0}
 function model33(p){if(engine33.cache.has(p.id))return engine33.cache.get(p.id);let out=[];for(let {b,bi} of p.blocks.map((b,bi)=>({b,bi})).sort((a,b)=>Number(!/AQUECIMENTO/i.test(a.b.title))-Number(!/AQUECIMENTO/i.test(b.b.title))||a.bi-b.bi)){let es=b.exercises,group=+(b.title.match(/(\d+)\s*rondas/i)?.[1]||0),sets=+(b.title.match(/(\d+)\s*séries/i)?.[1]||0),global=es.find(engine33.rest)||'';for(let ei=0;ei<es.length;ei++){let e=es[ei];if(engine33.skip(e)||engine33.rest(e))continue;let c=v29parse(e),m=e.match(/^(?:Depois )?(\d+)\s*[×x]\s*(\d+(?:[–-]\d+)?)/i),run=/\/km|corrida/i.test(e),strength=!run&&!c&&/press|curl|puxada|remada|máquina|gémeos|face pull|tríceps|pec deck/i.test(e),n=c?.n||+(m?.[1]||sets||1),restText=c?.rests.join(' · ')||e.split(/[;|]/).slice(1).find(x=>/descanso|trote|recuperação/i.test(x))||global,stations=c?.stations||null,notes=c?.notes||[];if(/^(Broken HYROX|Half HYROX|EMOM)/i.test(e)&&es[ei+1]){stations=es[ei+1].replace(/^Estações(?: por ordem)?:\s*/i,'').split(';').map(x=>x.trim());if(!/EMOM/i.test(e))stations=stations.map(x=>(/Broken/i.test(e)?'800 m corrida 4:20–4:35/km (Z3)':'1 km corrida 4:35–5:40/km (Z2–Z3)')+' → '+x);n=/EMOM/i.test(e)?6:4;notes=[e];restText=/EMOM/i.test(e)?'':global;ei++;out.push({e,bi,ei:ei-1,source:[ei-1,ei],t:b.title,n,stations,notes,restText,rest:rest33(restText),strength:false,run:false,sequential:!/EMOM/i.test(e)});continue;}if(/^2 rondas de 400/i.test(e)){n=2;stations=['400 m','800 m','1200 m'];notes=[e];restText='2 min entre rondas';}out.push({e,bi,ei,source:[ei],t:b.title,n,stations,notes,restText,rest:rest33(restText),strength,run,reps:strength?(m?.[2]||e.match(/(\d+)\s*rep/i)?.[1]||''):''});}if(group){let a=out.filter(x=>x.bi===bi);if(a.length>1){out=out.filter(x=>x.bi!==bi);out.push({...a[0],n:group,stations:a.map(x=>x.e),source:a.flatMap(x=>x.source),strength:false,run:false,restText:global,rest:rest33(global)});}}}engine33.cache.set(p.id,out);return out}
-function key33(p,a){return p.id+':ex'+a.bi+'-'+a.ei}function rows33(p,a){return v11sets()[key33(p,a)]||[]}function count33(p,a){return rows33(p,a).slice(0,a.n).filter(x=>x?.done).length}function done33(p,a){const known=count33(p,a);if(known)return known>=a.n;return a.source.every(i=>state.done[p.id+':'+a.bi+':'+i]);}function mark33(p,a,v){for(let i of a.source)state.done[p.id+':'+a.bi+':'+i]=v;if(!v)for(let r of rows33(p,a))if(r)r.done=false;save();render()}
+function key33(p,a){return p.id+':ex'+a.bi+'-'+a.ei}function rows33(p,a){return v11sets()[key33(p,a)]||[]}function count33(p,a){return rows33(p,a).slice(0,a.n).filter(x=>x?.done).length}function done33(p,a){const known=count33(p,a);if(known)return known>=a.n;return a.source.every(i=>state.done[p.id+':'+a.bi+':'+i]);}function mark33(p,a,v){v72PinPlan(p);for(let i of a.source)state.done[p.id+':'+a.bi+':'+i]=v;if(!v)for(let r of rows33(p,a))if(r)r.done=false;save();render()}
 progress=function(p){let a=model33(p),count=a.filter(x=>done33(p,x)).length;return {count,total:a.length,complete:a.length>0&&count===a.length}};
 function why33(e){if(/leg press|extensão de pernas/i.test(e))return 'Fortalece os quadríceps para sustentar a passada, os lunges e os wall balls.';if(/leg curl/i.test(e))return 'Fortalece os isquiotibiais, importantes na propulsão e controlo da passada.';if(/gémeos|sóleo/i.test(e))return 'Melhora a capacidade da panturrilha de suportar impactos e impulsionar a corrida.';if(/chest press|tríceps/i.test(e))return 'Desenvolve força de empurrar para burpees e wall balls.';if(/puxada|remada|face pull|pec deck/i.test(e))return 'Fortalece costas e cintura escapular para as estações de tração e postura.';if(/shoulder press/i.test(e))return 'Desenvolve força dos ombros para repetir wall balls com controlo.';if(/bird dog|dead bug|prancha|shoulder tap|crunch/i.test(e))return 'Melhora a estabilidade do tronco e o controlo da postura sob fadiga.';if(/alongamento|caminhada/i.test(e))return 'Reduz gradualmente a intensidade e facilita a transição para o repouso.';if(/\/km/.test(e))return /Z5/i.test(e)?'Trabalha a velocidade e capacidade aeróbia em esforços intensos.':/Z4/i.test(e)?'Desenvolve a capacidade de sustentar ritmos rápidos para os 10 km.':/Z3/i.test(e)?'Melhora a resistência a ritmos moderados e o controlo do esforço.':'Desenvolve a base aeróbia com baixa intensidade ou facilita a recuperação.';return v32why(e)}
 function details33(a,round=null){let items=a.sequential&&round!==null?[a.stations[Math.min(round,a.stations.length-1)]]:a.stations||[a.e],html=items.map((e,i)=>`<div class="h33line">${a.stations?`<b>${a.sequential&&round!==null?round+1:i+1}.</b> `:''}${format48(e,a)}</div>`).join('');return `${a.stations?`<h3>${a.n} ${/EMOM/i.test(a.e)?'ciclos EMOM':/Broken|Half/i.test(a.e)?'blocos':'rondas'}</h3>`:''}${html}${a.notes.map(e=>`<p class="small">${esc(e)}</p>`).join('')}${a.restText?`<div class="v29rest">⏱ ${esc(a.restText)}</div>`:''}<details class="v32why"><summary>Porque faço este exercício?</summary>${items.map(e=>`<p>${items.length>1?'<b>'+esc(e.split('—')[0])+'</b> · ':''}${esc(why48(e))}</p>`).join('')}</details>`}
-function start33(id){if(!PLAN[id]||!model33(PLAN[id]).length)return;let g=v23store().active;if(g&&g.id!==id){if(!confirm('Guardar a sessão atual em pausa e iniciar outra?'))return;park44();g=null;}preview44=false;selected=id;week=PLAN[id].week;tab="home";if(!g){const parked=state.parked44?.[id];if(parked){g=v23store().active=parked.g;state.gymTimer=parked.t;delete state.parked44[id];}else{g=v23store().active={id,at:0,uid:'g'+Date.now(),engine33:true,rest:0,stepStart:Date.now(),snapshot:snapshot44(id)};}}if(!state.gymTimer||state.gymTimer.id!==id)state.gymTimer={id,start:Date.now(),elapsed:0,date:shDate()};else if(state.gymTimer.start===null&&g.pausedAt){let delta=Date.now()-g.pausedAt;g.stepStart=(g.stepStart||g.pausedAt)+delta;if(g.rest)g.rest+=delta;state.gymTimer.start=Date.now();delete g.pausedAt;}save();keepScreen();render();window.scrollTo(0,0)}
+function start33(id){if(!PLAN[id]||!model33(PLAN[id]).length)return;let g=v23store().active;if(g&&g.id!==id){if(!confirm('Guardar a sessão atual em pausa e iniciar outra?'))return;park44();g=null;}preview44=false;selected=id;week=PLAN[id].week;tab="home";if(!g){const parked=state.parked44?.[id];if(parked){g=v23store().active=parked.g;state.gymTimer=parked.t;delete state.parked44[id];}else{v72PinPlan(PLAN[id]);g=v23store().active={id,at:0,uid:'g'+Date.now(),engine33:true,rest:0,stepStart:Date.now(),snapshot:snapshot44(id)};}}if(!state.gymTimer||state.gymTimer.id!==id)state.gymTimer={id,start:Date.now(),elapsed:0,date:shDate()};else if(state.gymTimer.start===null&&g.pausedAt){let delta=Date.now()-g.pausedAt;g.stepStart=(g.stepStart||g.pausedAt)+delta;if(g.rest)g.rest+=delta;state.gymTimer.start=Date.now();delete g.pausedAt;}save();keepScreen();render();window.scrollTo(0,0)}
 function nav33(n){let g=v23store().active;if(!g)return;if(n===9999)g.returnAt=g.at;else if(n===-1&&g.at===model33(PLAN[g.id]).length&&g.returnAt!=null){g.at=g.returnAt;delete g.returnAt;save();render();return;}g.at=Math.max(0,Math.min(model33(PLAN[g.id]).length,g.at+n));g.stepStart=Date.now();g.rest=0;save();render()}
 function complete33(){let g=v23store().active;if(!g||preview44||selected!==g.id)return;let p=PLAN[g.id],a=model33(p)[g.at];if(!a||!state.gymTimer||state.gymTimer.start===null||g.rest>Date.now())return;let rows=v11sets()[key33(p,a)]||=[],i=Array.from({length:a.n},(_,i)=>i).find(i=>!rows[i]?.done);if(i!==undefined){if(g.lastComplete&&Date.now()-g.lastComplete<350)return;g.lastComplete=Date.now();rows[i]={done:true,kg:document.getElementById('v23kg')?.value||'',reps:document.getElementById('v23reps')?.value||'',seconds:Math.round(Math.max(0,Date.now()-(g.stepStart||Date.now()))/1000)};}if(count33(p,a)>=a.n){for(let i of a.source)state.done[p.id+':'+a.bi+':'+i]=true;g.at++;g.rest=0;}else g.rest=a.rest?Date.now()+a.rest*1000:0;g.stepStart=g.rest||Date.now();save();render()}
 function pause33(){let t=state.gymTimer,g=v23store().active;if(!t||!g)return;if(t.start===null){let delta=Date.now()-(g.pausedAt||Date.now());g.stepStart=(g.stepStart||Date.now())+delta;if(g.rest)g.rest+=delta;t.start=Date.now();delete g.pausedAt;}else{t.elapsed=gymElapsed(t);t.start=null;g.pausedAt=Date.now();}save();render()}
@@ -1096,7 +1140,7 @@ function markDay44(id){
  if(v23store().active?.id===id||state.parked44?.[id])return alert("Existe uma sessão ativa neste dia. Podes guardá-la parcialmente ou cancelá-la.");
  if(v71Workout(p).kind==='partial')return alert('Já há registos parciais neste treino. Mantive as etapas e séries feitas sem as marcar como concluídas.');
  if(!confirm('Marcar o dia como realizado, sem marcar exercícios ou inventar séries, tempos ou cargas?'))return;
- (state.manualWorkout71||={})[id]=true;save();render();
+ v72PinPlan(p);(state.manualWorkout71||={})[id]=true;save();render();
 }
 const open44base=v12open;v12open=function(id){preview44=true;open44base(id)};
 const legacyRender=render;
@@ -1247,7 +1291,7 @@ v12raceDraw=function(){
 };
 raceEdit=-2;
 v59migrate();
-const v58render=render;render=function(){v58render();if(tab==='progress')v58progress();if(tab==='races12')v12raceDraw();if(tab==='settings'||tab==='dashboard')document.querySelectorAll('#'+tab+' small,#'+tab+' p,#'+tab+' button').forEach(n=>{if(!n.children.length)n.textContent=n.textContent.replace(/Versão\s+\d+/g,'Versão 71').replace(/\bV\d+\b/g,'V69')})};render();
+const v58render=render;render=function(){v58render();if(tab==='progress')v58progress();if(tab==='races12')v12raceDraw();if(tab==='settings'||tab==='dashboard')document.querySelectorAll('#'+tab+' small,#'+tab+' p,#'+tab+' button').forEach(n=>{if(!n.children.length)n.textContent=n.textContent.replace(/Versão\s+\d+/g,'Versão 72').replace(/\bV\d+\b/g,'V69')})};render();
 const V60RACE={
  lousa:{tag:'PROVA B · TRAIL',km:'~13 km',gain:'~600 m D+',limit:'6 h',surface:'Trilho · partida e meta na Sede do Grupo Desportivo de Lousa, Rua Heróis do Ultramar, Loures.',grade:'Inclinação em %, descida acumulada, perfil e GPX ainda não publicados. Os 600 m são subida acumulada, não a inclinação.',aid:[['Percurso','Abastecimento sólido e líquido; número e quilómetros dos postos do K13 ainda não publicados.'],['Meta','Abastecimento final previsto.'],['Entre postos','Prova em semi-autossuficiência. Leva água suficiente e o teu recipiente reutilizável para reabastecer; não há copos descartáveis.']],log:[['07h00','Abertura anunciada do secretariado. Os detalhes completos do levantamento do dorsal ainda devem ser confirmados.'],['09h00','Partida do Trail Curto. Dorsal visível à frente. Leva telemóvel e alfinetes ou porta-dorsal; a organização não fornece alfinetes.']],strategy:['Usa o esforço (5–6/10), não o ritmo de estrada. Caminha nas rampas íngremes e desce com controlo.','Testa previamente calçado, hidratação e o que vais comer. Não dependas de um posto a um quilómetro específico.'],plan:[50,51,52,53,54,55],check:['Confirmar levantamento do dorsal','Levar recipiente reutilizável e água','Preparar calçado de trail e roupa para o tempo','Levar telemóvel e alfinetes ou porta-dorsal'],links:[['Página oficial','https://www.trilhoperdido.com/evento/lousa-mountain-trail-2027'],['Regulamento oficial','https://www.trilhoperdido.com/admin/upload/ficheiros/ficheirosMultimedia/regulamento-lousa-mountain-trail-2027.pdf']]},
  cascais:{tag:'PROVA-ALVO · ESTRADA',km:'10 km',gain:'~58 m D+',limit:'2 h',surface:'Estrada. Partida no Passeio Dom Luís I, na Baía de Cascais; retorno junto ao Forte de São Jorge de Oitavos; chegada na Marina de Cascais.',grade:'D+ estimado pelo mapa ligado pela organização (57,9 m); ponto mais alto ~36 m. Inclinação máxima em % não confirmada.',aid:[['Km 2,5','Posto oficial.'],['Km 7,3','Posto oficial.'],['Meta','Abastecimento final.']],log:[['4–6 fevereiro · 10h00–18h00','Kit no Hovionne Atrium da Nova SBE, em Carcavelos. Leva confirmação de inscrição e identificação. Para inscrição regular, não contes levantar o kit no dia.'],['07h30–12h00','Bengaleiro na Cidadela.'],['08h30','Partida dos 10 km. Confirma o bloco no teu dorsal.']],strategy:['38:00 exige média de 3:48/km. Começa controlado, estabiliza pelo esforço e não tentes recuperar segundos de uma só vez numa subida.','As duas folgas pós-prova já estão no plano: descanso dias 8 e 9 e retoma gradual no dia 10.'],plan:[71,72,73,74,75,76],check:['Levantar kit na Nova SBE','Confirmar bloco e dorsal','Preparar sapatilhas e roupa','Planear o trajeto até à Baía de Cascais'],links:[['Programa oficial','https://meiamaratonadecascais.pt/site/?ln=pt&local=info'],['Regulamento oficial','https://meiamaratonadecascais.pt/site/?local=regulations'],['Mapa do percurso','https://www.mapmyrun.com/routes/view/5883058870']]}
@@ -1306,7 +1350,7 @@ function v60menuRows(query=''){const q=v59clean(query.trim());const html=V60MENU
 function v60menuDraw(){const e=v12el('extra');e.innerHTML=v60title('TODAS AS ÁREAS','Mais','Encontra rapidamente o que procuras.')+`<label class="small muted" for="v60search">Pesquisar na app</label><input id="v60search" class="field" type="search" placeholder="Ex.: trail, HYROX, despesas…" oninput="v60menuRows(this.value)"><div id="v60menulist"></div>`;v60menuRows();}
 function v60dash(){const e=v12el('dashboard'),hero=e.querySelector('.panel');if(!hero)return;
 e.querySelector('.v15short')?.remove();const old=e.querySelector('.race19');if(old)old.remove();
-const name=e.querySelector('.v15head strong');if(name)name.insertAdjacentHTML('beforeend',' <small class="v60label">V71</small>');const a=v12races(),i=a.map((r,i)=>[r,i]).filter(([r])=>r.status==='Inscrito'&&r.date>=shDate()).sort((x,y)=>x[0].date.localeCompare(y[0].date))[0];const [r,idx]=i||[];hero.insertAdjacentHTML('afterend',`<div class="panel v60dash"><small class="v60label">ACESSO RÁPIDO</small><div class="v60actions">${v60btn('calendar','Agenda')}${v60btn('races12','Competições')}${v60btn('v60hyrox','HYROX')}${v60btn('progress','Evolução')}${v60btn('timerplus','Cronómetros')}</div>${r?`<div class="v60next"><div><small>PRÓXIMA PROVA</small><b>${esc(r.name)}</b><span>${v60fmtDate(r.date)}${r.time?' · '+esc(r.time):''}</span></div><button class="button secondary" onclick="v60raceOpen(${idx})">Ver ficha</button></div>`:''}</div>`);}
+const name=e.querySelector('.v15head strong');if(name)name.insertAdjacentHTML('beforeend',' <small class="v60label">V72</small>');const a=v12races(),i=a.map((r,i)=>[r,i]).filter(([r])=>r.status==='Inscrito'&&r.date>=shDate()).sort((x,y)=>x[0].date.localeCompare(y[0].date))[0];const [r,idx]=i||[];hero.insertAdjacentHTML('afterend',`<div class="panel v60dash"><small class="v60label">ACESSO RÁPIDO</small><div class="v60actions">${v60btn('calendar','Agenda')}${v60btn('races12','Competições')}${v60btn('v60hyrox','HYROX')}${v60btn('progress','Evolução')}${v60btn('timerplus','Cronómetros')}</div>${r?`<div class="v60next"><div><small>PRÓXIMA PROVA</small><b>${esc(r.name)}</b><span>${v60fmtDate(r.date)}${r.time?' · '+esc(r.time):''}</span></div><button class="button secondary" onclick="v60raceOpen(${idx})">Ver ficha</button></div>`:''}</div>`);}
 const V60AREA={nutrition:['NUTRIÇÃO','Escolhe pelo tempo que falta até treinar; guarda as refeições completas para quando tiveres mais tempo.'],recovery12:['RECUPERAÇÃO','Usa sono, dores e energia para decidir se manténs ou alivias a sessão.'],diaryplus:['DIÁRIO','Regista o que correu bem e o que ajustarias na próxima sessão.'],shoes:['EQUIPAMENTO','Vê a rotação e os quilómetros por par antes de somares novos registos.'],expenses:['DESPESAS','Inscrições e material num único total anual.'],find13:['PROVAS EM LISBOA','Consulta as fontes e confirma os detalhes com a organização.'],settings:['DEFINIÇÕES','Exporta uma cópia antes de atualizar ou mudar de equipamento.'],archive:['ARQUIVO','Consulta e exporta semanas sem mexer nos treinos atuais.'],timerplus:['CRONÓMETRO','Escolhe o modo e inicia quando estiveres pronto.'],tools:['REGISTOS','Consulta e guarda testes sem iniciar uma sessão.'],wellness:['MOBILIDADE','Sessões complementares sem acrescentar intensidade ao plano.'],music12:['SPOTIFY','Playlists para abrir diretamente no Spotify.'],video12:['YOUTUBE','Vídeos de treino, corrida e aprendizagem.'],news12:['NOTÍCIAS','Notícias e fontes para consulta.'],cultureplus:['CULTURA GERAL','Perguntas e respostas à tua velocidade.'],media:['SUGESTÕES','Conteúdos para veres quando tiveres tempo.']};
 const v60render=render;
 render=function(){
@@ -1349,12 +1393,12 @@ function v61start(id,mode='plan'){
  if(!g.v61mode){g.v61mode=mode;g.v61Started=existing?null:Date.now();if(mode==='short'){g.v61order=v61shortIndices(p);g.at=g.v61order[0]??model33(p).length;}if(mode==='light')g.at=0;}
  save();render();
 }
-function v61next(g,p){if(g.v61mode==='light')return Math.min(V61LIGHT.length,g.at+1);if(g.v61mode==='short'){const k=g.v61order?.find(i=>i>g.at);return k??model33(p).length;}return g.at+1}
+function v61next(g,p){if(g.v61mode==='light')return Math.min(v72Light(g,p).length,g.at+1);if(g.v61mode==='short'){const k=g.v61order?.find(i=>i>g.at);return k??model33(p).length;}return g.at+1}
 function v61snapshot(g,p,a){const key=a?key33(p,a):null;g.v61undo={key,source:a?.source.map(i=>[p.id+':'+a.bi+':'+i,state.done[p.id+':'+a.bi+':'+i]??null])||[],rows:key?structuredClone(v11sets()[key]??null):null,at:g.at,stepStart:g.stepStart,rest:g.rest,v61Skipped:g.v61Skipped||0};}
 function v61checkStep(skip=false){
  const g=v23store().active,t=state.gymTimer;if(!v61hasCurrent(g)||t.start===null||g.rest>Date.now())return;
  const p=PLAN[g.id],light=g.v61mode==='light',a=light?null:model33(p)[g.at];
- if((light&&!V61LIGHT[g.at])||(!light&&!a))return;
+ if((light&&!v72Light(g,p)[g.at])||(!light&&!a))return;
  if(!skip&&a?.strength&&(v68actual(val('v61kg'),'kg')===null||v68actual(val('v61reps'),'reps')===null)){const e=v12el('v68load-error');if(e)e.textContent='Carga: número entre 0 e 2000 kg. Repetições: número inteiro de 1 a 999.';return;}
  const now=Date.now();if(g.v61last&&now-g.v61last<350)return;g.v61last=now;
  v61snapshot(g,p,a);
@@ -1415,8 +1459,8 @@ function v61consult(e,p){
  ${items.length&&!parked&&g?.id!==p.id?`<details><summary>Mais opções de treino</summary><button class="button secondary" onclick="markDay44(${p.id})">Marcar como realizado</button>${v61variantOK(p)?`<p class="small muted">O plano não muda. A versão curta usa os primeiros exercícios principais e retira acessórios. A versão leve troca por Z2.</p><div class="v60actions"><button class="button secondary" onclick="v61start(${p.id},'short')">Fazer versão curta</button><button class="button secondary" onclick="v61start(${p.id},'light')">Fazer versão leve</button></div>`:''}</details>`:''}</article>${panels}`;
 }
 function v61guided(e,p,g,t){
- const light=g.v61mode==='light',model=model33(p),a=light?null:model[g.at],phase=light?V61LIGHT[g.at]:null,paused=t.start===null,done=light?!phase:!a,rest=g.rest?Math.max(0,Math.ceil((g.rest-(paused?(g.pausedAt||Date.now()):Date.now()))/1000)):0;
- const nextAt=v61next(g,p),nx=light?V61LIGHT[nextAt]?.[0]:model[nextAt]?.e, n=light?V61LIGHT.length:g.v61mode==='short'?g.v61order.length:model.length,at=done?n:light?g.at+1:g.v61mode==='short'?g.v61order.indexOf(g.at)+1:g.at+1,prev=v61previousSet(p,a),row=a?rows33(p,a).filter(x=>x?.done).at(-1):null;
+ const light=g.v61mode==='light',model=model33(p),a=light?null:model[g.at],phase=light?v72Light(g,p)[g.at]:null,paused=t.start===null,done=light?!phase:!a,rest=g.rest?Math.max(0,Math.ceil((g.rest-(paused?(g.pausedAt||Date.now()):Date.now()))/1000)):0;
+ const nextAt=v61next(g,p),nx=light?v72Light(g,p)[nextAt]?.[0]:model[nextAt]?.e, n=light?v72Light(g,p).length:g.v61mode==='short'?g.v61order.length:model.length,at=done?n:light?g.at+1:g.v61mode==='short'?g.v61order.indexOf(g.at)+1:g.at+1,prev=v61previousSet(p,a),row=a?rows33(p,a).filter(x=>x?.done).at(-1):null;
  e.innerHTML=`<div class="panel v61timer"><div><small>${paused?'EM PAUSA':'SESSÃO ATIVA'} · ${g.v61mode==='short'?'CURTA':light?'LEVE':'PLANO'}</small><b id="h33clock">${gymFmt(gymElapsed(t))}</b></div><button class="button secondary" onclick="pause33()">${paused?'Retomar cronómetro':'Pausar'}</button></div>
  ${!done?`<article class="panel v61active"><small>ETAPA ${at}/${n} · ${esc(phase?.[0]||a.t)}</small><h2>${esc(phase?.[0]||a.e.split(';')[0])}</h2>${light?`<p>${esc(phase[1])}</p>`:`<p class="small">Série ou ronda <b>${Math.min(a.n,count33(p,a)+1)}/${a.n}</b></p>${details33(a,count33(p,a))}`}${a?.strength?`<div class="v61formgrid"><div><label for="v61kg">Carga real (kg)</label><input id="v61kg" inputmode="decimal" value="${esc(row?.kg||'')}"></div><div><label for="v61reps">Repetições</label><input id="v61reps" inputmode="numeric" value="${esc(row?.reps||'')}"></div></div>${prev?`<small>Último registo: ${esc(prev.kg)} kg${prev.reps?' · '+esc(prev.reps)+' rep.':''}</small>`:''}`:''}
  <div id="h33rest" class="v61rest" ${rest?'':'hidden'}>Descanso · ${pace(rest)}</div>
@@ -1634,19 +1678,58 @@ v58save=function(id){
  if(full&&run>full){msg.textContent='O tempo efetivo não pode ser maior do que o tempo total.';return}
  const exact=full&&gymFmt(prior)===val('v58min').trim()?prior:full;
  const exactRun=run&&gymFmt(priorRun)===val('v61evRun').trim()?priorRun:run;
+ v72PinPlan(PLAN[id]);
  Object.assign(m,{km,gymMs:exact,minutes:exact?String(exact/60000):'',v58unknown:!exact,runMs:exactRun});state.metrics[id]=m;
  if(m.sessionUid){const uid=m.sessionUid;const history=v23store().history.find(x=>x.uid===uid);if(history)Object.assign(history,{km,ms:exact,runMs:exactRun});const sess=personal().sessions.find(x=>x.uid===uid);if(sess)Object.assign(sess,{km,ms:exact,runMs:exactRun});let linked;for(const shoe of shoeData()){const logs=shoe.logs||=[];const current=logs.find(x=>x.link===uid);if(!current)continue;if(km>0&&!linked){current.km=km;linked=current;shoe.logs=logs.filter(x=>x.link!==uid||x===current);}else shoe.logs=logs.filter(x=>x.link!==uid);}if(!linked&&km>0&&m.shoe){const shoe=shoeData().find(s=>s.id===m.shoe);if(shoe)(shoe.logs||=[]).push({date:m.gymDate||shDate(),km,kind:'Treino',link:uid});}}
 
  state.notes[id]=val('v58note');save();v58edit=null;v58progress();
 };
+/* V72: approved Evolução layout. All records still come from the V71 models. */
+function v72ePeriod(n){
+ v58period=Number(n);v61evLimit=18;v58edit=null;v58progress();
+ v12el('v72e-range')?.focus({preventScroll:true});
+}
+function v72eTab(t,fromLink=false){
+ v58view=t;v58edit=null;
+ if(fromLink){v61evFilter='all';v61evLimit=18;}
+ v58progress();
+ v12el('v72e-'+(['Resumo','Gráficos','Histórico'].indexOf(t)))?.focus({preventScroll:true});
+}
+function v72eDuration(ms){
+ const sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);
+ return h>0?h+'h '+m+'m':v71StatTime(ms);
+}
+function v72eHead(rows,saved,km,done,partial){
+ const totals=personalStats(v59periodStart(shDate())),t=totals.ms||totals.runMs;
+ const label=totals.ms?'Tempo de sessão':totals.runMs?'Só de corrida':'Tempo por registar';
+ return `<div class="v72e-intro"><p class="v72e-stamp">David Hybrid B18</p><h2>Evolução</h2><p class="v72e-sub">Os teus registos, sem misturar períodos.</p></div>
+ <div class="v61evTabs v72e-tabs" aria-label="Vistas em Evolução">${['Resumo','Gráficos','Histórico'].map((name,i)=>`<button id="v72e-${i}" type="button" aria-pressed="${v58view===name}" onclick="v72eTab('${name}')">${name}</button>`).join('')}</div>
+ <div class="v72e-period"><h3>Visão geral</h3><div class="v72e-choice"><select id="v72e-range" aria-label="Período dos registos" onchange="v72ePeriod(this.value)">${[7,10,30,90,0].map(n=>`<option value="${n}"${n===v58period?' selected':''}>${n?n+' dias':'Total'}</option>`).join('')}</select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+ <div class="v72e-overview"><small class="v72e-tag">Distância registada</small><strong>${v58num(km)} <span>km</span></strong>
+ <div class="v72e-metrics"><div><b>${done}</b><small>Concluídos</small></div><div><b>${partial}</b><small>Parciais</small></div><div><b${t?' title="'+v71StatTime(t)+'"':''}>${t?v72eDuration(t):'—'}</b><small>${label}</small></div></div></div>
+ <div class="v72e-note"><p>${rows.length-saved.length} ${rows.length-saved.length===1?'sessão sem registo':'sessões sem registo'} neste período.</p>${totals.ms&&totals.runOnly?v71CycleTimeNote({...totals,standalone:0}):''}</div>`;
+}
+function v72eSummary(last){
+ const i=v12races().findIndex(x=>v60raceKey(x)==='cascais');
+ const status=last?.statusLabel||(last?.status==='partial'?'Sessão parcial':v61evStatus[last?.status]);
+ const final=last?[v65date(last.d,{day:'numeric'})+' '+v65date(last.d,{month:'short'}).replace(/\.$/,''),last.km?v58num(last.km)+' km':'',last.ms?'Sessão '+v72eDuration(last.ms):last.run?'Só corrida '+v72eDuration(last.run):''].filter(Boolean).join(' · '):'';
+ return `<div class="v72e-section"><h3>Último treino</h3><button class="v72e-link" type="button" onclick="v72eTab('Histórico',true)">Ver histórico</button></div>
+ ${last?`<div class="v72e-last"><div><b>${esc(last.p.title)}</b><p>${esc(final)}</p></div><span class="v72e-badge" data-status="${esc(last.status)}">${esc(status)}</span></div>`:`<div class="v72e-last"><div><p>Ainda sem sessões neste período.</p><button class="v72e-link" type="button" onclick="v61evFilter='planned';v72eTab('Histórico')">Escolher treino para registar</button></div></div>`}
+ <div class="v72e-section"><h3>Objetivos</h3></div><div class="v72e-goals">
+ ${i>=0?`<button type="button" aria-label="Ficha de Cascais, objetivo 38:00" onclick="v60raceOpen(${i})"><span>10 km de Cascais</span><b>38:00 <small>· 3:48/km</small></b></button>`:'<div><span>10 km de Cascais</span><b>38:00 <small>· 3:48/km</small></b></div>'}
+ <button type="button" aria-label="Abrir HYROX, objetivo 1h13" onclick="go('v60hyrox')"><span>HYROX</span><b>1h13</b></button></div>`;
+}
+function v72eFooter(){
+ return `<div class="v72e-actions"><button type="button" class="v72e-link" onclick="v68OpenRun()">Registar corrida</button><button type="button" class="v72e-link" onclick="go('archive')">Arquivo semanal</button><button type="button" class="v72e-link" onclick="go('tools')" aria-label="Recordes e testes">Recordes</button>${v58view!=='Resumo'?'<button type="button" class="v72e-link" onclick="go(\'v60hyrox\')">HYROX</button>':''}</div><p id="v68RunStatus" role="status" class="small"></p>`;
+}
+
 v58progress=function(){
  const e=v12el('progress'),rows=v61evRows({includeStandalone:true}),saved=rows.filter(x=>x.status!=='planned'),done=saved.filter(x=>x.status==='complete').length,partial=saved.length-done,km=saved.reduce((n,x)=>n+x.km,0);
  const statuses=[['all','Registados'],['complete','Concluídos'],['partial','Parciais'],['planned','Planeados']];
- const head=`<div class="panel"><h2>Evolução</h2><div class="v58filters" aria-label="Período">${[7,10,30,90,0].map(n=>`<button class="button secondary ${n===v58period?'chosen':''}" aria-pressed="${n===v58period}" onclick="v58period=${n};v61evLimit=18;v58edit=null;v58progress()">${n?n+' dias':'Total'}</button>`).join('')}</div><div class="stats">${[[v58num(km)+' km','Distância'],[done,'Concluídos'],[partial,'Parciais']].map(([n,k])=>`<div class="stat"><b>${n}</b><span>${k}</span></div>`).join('')}</div><small class="muted">${rows.length-saved.length} sessões até hoje sem registo neste período.</small></div><div class="v58filters v61evTabs">${['Resumo','Gráficos','Histórico'].map(t=>`<button class="button secondary ${v58view===t?'chosen':''}" aria-pressed="${v58view===t}" onclick="v58view='${t}';v58edit=null;v58progress()">${t}</button>`).join('')}</div>`;
+ const head=v72eHead(rows,saved,km,done,partial);
  let html='';
  if(v58view==='Resumo'){
-  const last=saved.at(-1);
-  html=`<div class="panel"><h3>Objetivos</h3><div class="v58line">10 km de Cascais <b>38:00 · 3:48/km</b></div><div class="v58line">HYROX <b>1h13</b></div></div><div class="panel"><h3>Último treino registado</h3>${last?`<p><b>${esc(last.p.title)}</b> · ${v61evDay(last.d)}</p><p class="muted">${last.statusLabel||v61evStatus[last.status]} · ${v58num(last.km)} km${last.ms?' · Sessão '+v71StatTime(last.ms):''}${last.run?' · Só corrida '+v71StatTime(last.run):''}</p>`:'<p class="muted">Ainda sem sessões neste período.</p>'}</div>`;
+  html=v72eSummary(saved.at(-1));
  }else if(v58view==='Gráficos'){
    const hy=(state.hy60||[]).filter(r=>r.date>=v59periodStart(shDate())&&r.date<=shDate());
    html=`<div class="panel"><h3>Distância por semana</h3>${v61evWeekChart(saved)}</div><div class="panel"><h3>Ritmo por tipo de corrida</h3><p class="muted small">Último vs. anterior do mesmo tipo. Só conta o tempo efetivo de corrida.</p>${v61evPaces(saved)}${saved.some(x=>x.suspicious)?'<p class="small v61evWarn">Registos suspeitos excluídos do ritmo. Podes corrigi-los no Histórico.</p>':''}</div><div class="panel"><h3>HYROX · corrida após estação</h3>${v61hyCompare(hy)}</div>`;
@@ -1654,7 +1737,7 @@ v58progress=function(){
    const rr=v61evFilter==='planned'?v61evRows({future:true}).filter(x=>x.status==='planned').sort((a,b)=>Math.abs(Date.parse(a.d)-Date.parse(shDate()))-Math.abs(Date.parse(b.d)-Date.parse(shDate()))):saved.filter(x=>!x.standalone&&(v61evFilter==='all'||x.status===v61evFilter)).reverse();
    html=`<div class="panel"><h3>Histórico de treino</h3><div class="v58filters">${statuses.map(([id,n])=>`<button class="button secondary ${v61evFilter===id?'chosen':''}" aria-pressed="${v61evFilter===id}" onclick="v61evFilter='${id}';v61evLimit=18;v58edit=null;v58progress()">${n}</button>`).join('')}</div>${rr.slice(0,v61evLimit).map(r=>`<div class="v58line v61evRow"><div><b>${esc(r.p.title)}</b><small class="muted">${v61evDay(r.d)} · ${r.statusLabel||v61evStatus[r.status]}${r.km?' · '+v58num(r.km)+' km':''}</small>${r.ms||r.run||r.paused?`<small>${r.ms?'Total '+gymFmt(r.ms):''}${r.run?(r.ms?' · ':'')+'Corrida '+gymFmt(r.run):''}${r.pace?' · '+v61evPaceLabel(r.pace):''}${r.paused?' · Pausas '+gymFmt(r.paused):''}</small>`:''}${r.suspicious?'<small class="v61evWarn">Revê a distância e os tempos</small>':''}${r.note?`<small>${esc(r.note)}</small>`:''}</div><div class="v60actions"><button class="button secondary v58small" onclick="v58edit=${r.p.id};v58progress();v12el('v58km')?.focus()">${r.status==='planned'?'Registar':'Editar'}</button><button class="button secondary v58small" onclick="v12open(${r.p.id})">Ver treino</button></div></div>${v58edit===r.p.id?v61evEditor(r):''}`).join('')||'<p class="muted">Sem sessões neste filtro.</p>'}${rr.length>v61evLimit?'<button class="button secondary" onclick="v61evLimit+=18;v58progress()">Ver mais</button>':''}</div>`;
  }
- e.innerHTML=head+html+`<div class="v60actions">${[['tools','Recordes e testes'],['archive','Arquivo semanal'],['v60hyrox','HYROX']].map(([id,n])=>v60btn(id,n)).join('')}</div>`;
+ e.innerHTML=head+html+v72eFooter();
 };
 const v61hyLogOld=v60hyLog;
 v60hyLog=function(){
@@ -1786,7 +1869,7 @@ function v62menuList(q=''){
   return `<details class="v62fold" ${v62menuOpen[k]?'open':''} ontoggle="v62menuOpen['${k}']=this.open"><summary><b>${t}</b><small>${a.length} áreas</small><span aria-hidden="true">⌄</span></summary><div class="v62tilelist">${rows}</div></details>`;
  }).join('')||'<p class="v62empty">Não encontrei esse menu. Experimenta «provas», «material» ou «treino».</p>';
 }
-v60menuDraw=function(){const e=v12el('extra');e.innerHTML=`<div class="v62top"><h2>Mais</h2><small>V71</small></div><div class="v62search"><label class="v62sr" for="v60search">Pesquisar na app</label><input id="v60search" class="field" type="search" autocomplete="off" placeholder="Pesquisar na app" value="${esc(v62menuQuery)}" oninput="v62menuList(this.value)"><button id="v62clear" class="button secondary" onclick="v12el('v60search').value='';v62menuList('');v12el('v60search').focus()" aria-label="Limpar pesquisa">×</button></div><p id="v62menuresults" class="small muted" aria-live="polite"></p><div id="v62menulist"></div>`;v62menuList(v62menuQuery);};
+v60menuDraw=function(){const e=v12el('extra');e.innerHTML=`<div class="v62top"><h2>Mais</h2><small>V72</small></div><div class="v62search"><label class="v62sr" for="v60search">Pesquisar na app</label><input id="v60search" class="field" type="search" autocomplete="off" placeholder="Pesquisar na app" value="${esc(v62menuQuery)}" oninput="v62menuList(this.value)"><button id="v62clear" class="button secondary" onclick="v12el('v60search').value='';v62menuList('');v12el('v60search').focus()" aria-label="Limpar pesquisa">×</button></div><p id="v62menuresults" class="small muted" aria-live="polite"></p><div id="v62menulist"></div>`;v62menuList(v62menuQuery);};
 const v62raceClass=(x,today)=>x.date<today||x.status==='Concluído'?'Histórico':x.status==='Planeado'?'Planeadas':'Próximas';
 function v62setRaceView(t){if(V62RACEVIEWS.includes(t)){v62raceView=t;v62raceQuery='';v12raceDraw();v12el('races12').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});}}
 function v62editLink(i,x){return `<button class="button secondary v62raceEdit" aria-label="Editar ${esc(x.name)}" onclick="v59edit(${i})">Editar</button>`;}
@@ -2238,7 +2321,7 @@ function v63dashboard(){
  }).join('');
  const todayFmt=new Intl.DateTimeFormat('pt-PT',{weekday:'short',day:'numeric',month:'long'}).format(new Date(today+'T12:00:00'));
  e.innerHTML=`<div class="v62top v63d-head"><div><h2>David Hybrid B18</h2><p class="small muted">${esc(todayFmt)} · ${esc(a.filter(Boolean).join(' '))}</p></div><button class="button secondary" aria-label="Definições" onclick="go('settings')">${v15icon('settings')}</button></div>
- <article class="panel v63d-workout"><div class="v63d-line"><small class="v63d-label">TREINO DE HOJE</small><span class="v63d-version">V71</span></div><h3>${esc(p?.title||'Sem treino programado')}</h3>${p?`<p class="muted small">${esc(p.subtitle)}</p>`:''}<div class="v60actions">${action}</div></article>
+ <article class="panel v63d-workout"><div class="v63d-line"><small class="v63d-label">TREINO DE HOJE</small><span class="v63d-version">V72</span></div><h3>${esc(p?.title||'Sem treino programado')}</h3>${p?`<p class="muted small">${esc(p.subtitle)}</p>`:''}<div class="v60actions">${action}</div></article>
  ${cards?`<div class="v63d-races"><div class="v63d-line"><h3>As tuas provas</h3><button class="button secondary" onclick="go('races12')">Competições</button></div>${cards}</div>`:''}
  <div class="v63d-shortcuts" aria-label="Acesso rápido">${[['nutrition','Nutrição'],['v60hyrox','HYROX'],['timerplus','Cronómetros'],['wellness','Mobilidade']].map(([id,t])=>`<button class="button secondary" onclick="go('${id}')">${v62ico(id)}<span>${t}</span></button>`).join('')}</div>
  <details class="panel v63d-cycle"><summary><b>Ciclo atual</b><span>Dia ${stats.i+1}/10</span></summary><div class="v63d-stats">${[[v58num(stats.a.km),'km'],[Math.round(stats.a.ms/60000)+' min','Tempo'],[done,'Concluídos']].map(([v,n])=>`<div><b>${v}</b><small>${n}</small></div>`).join('')}</div>${v60btn('cycle13','Relatório do ciclo')}</details>`;
@@ -2361,8 +2444,8 @@ function v64table(a,round,current){
  <details class="v64optional"><summary>Para que serve?</summary>${items.map(x=>`<p>${esc(why48(x))}</p>`).join('')}</details>`;
 }
 v61guided=function(e,p,g,t){
- const light=g.v61mode==='light',model=model33(p),a=light?null:model[g.at],phase=light?V61LIGHT[g.at]:null,paused=t.start===null,done=light?!phase:!a,rest=g.rest?Math.max(0,Math.ceil((g.rest-(paused?(g.pausedAt||Date.now()):Date.now()))/1000)):0;
- const nextAt=v61next(g,p),nx=light?V61LIGHT[nextAt]?.[0]:model[nextAt]?.e, n=light?V61LIGHT.length:g.v61mode==='short'?g.v61order.length:model.length,at=done?n:light?g.at+1:g.v61mode==='short'?g.v61order.indexOf(g.at)+1:g.at+1,prev=v61previousSet(p,a),row=a?.strength?v68loadDraft(g,a):null;
+ const light=g.v61mode==='light',model=model33(p),a=light?null:model[g.at],phase=light?v72Light(g,p)[g.at]:null,paused=t.start===null,done=light?!phase:!a,rest=g.rest?Math.max(0,Math.ceil((g.rest-(paused?(g.pausedAt||Date.now()):Date.now()))/1000)):0;
+ const nextAt=v61next(g,p),nx=light?v72Light(g,p)[nextAt]?.[0]:model[nextAt]?.e, n=light?v72Light(g,p).length:g.v61mode==='short'?g.v61order.length:model.length,at=done?n:light?g.at+1:g.v61mode==='short'?g.v61order.indexOf(g.at)+1:g.at+1,prev=v61previousSet(p,a),row=a?.strength?v68loadDraft(g,a):null;
  const round=a?Math.min(a.n-1,count33(p,a)):0,unit=a?v64kind(a)[0].toLowerCase():'etapa';
  const clock=`<div class="v64sessionbar"><div><small>${paused?'Em pausa':'Tempo de treino'}${light?' · Leve':g.v61mode==='short'?' · Curto':''}</small><b id="h33clock">${gymFmt(gymElapsed(t))}</b></div><button class="button secondary" onclick="pause33()">${paused?'Retomar':'Pausar'}</button>${!done&&!v61FinishOpen?`<button class="button secondary" onclick="v61showFinish()">Guardar</button>`:''}</div>`;
  const track=`<div class="v64stephead"><span>Etapa ${at} de ${n}</span><small>${esc(v63blockName(phase?.[0]||a?.t||''))}</small></div>`;
@@ -2382,7 +2465,7 @@ const v64renderBase=render;
 render=function(){v64renderBase();if(tab==='home'){const e=v12el('home');e.querySelector(':scope > .v60actions')?.querySelector('button[onclick^="v60raceOpen("]')?.parentElement.remove();v12el('quickclock').hidden=true;}};
 
 /* V69: consistent routes and clearer presentation. The PLAN and log schema stay unchanged. */
-const V71_VERSION=71;
+const V72_VERSION=72;
 const V65_LABELS={
  calendar:['O teu calendário','Agenda','Turnos, treinos e provas'],
  progress:['Os teus registos','Evolução','Consulta o que fizeste e compara os treinos.'],
@@ -2402,7 +2485,7 @@ const V65_LABELS={
  news12:['Descobrir','Notícias','Abre fontes por tema. Uma pesquisa não é um resumo verificado.'],
  cultureplus:['Descobrir','Cultura geral','Perguntas do dia com resposta e explicação.'],
  archive:['Os teus registos','Arquivo semanal','Consulta e exporta semanas do teu plano.'],
- settings:['Aplicação · V'+V71_VERSION,'Definições','Gerir os teus dados e a instalação da app.'],
+ settings:['Aplicação · V'+V72_VERSION,'Definições','Gerir os teus dados e a instalação da app.'],
  discover13:['Descobrir','Descobrir','Conteúdos para os teus momentos livres.']
 };
 const V65_QUI=$=>document.querySelector($);
@@ -2477,24 +2560,6 @@ v12agenda=function(){
 };
 let v65weekOpen=false;
 function v65pickWeek(d){agendaDay=d;agendaMonth=d.slice(0,7);v12agenda();const b=v12el('calendar').querySelector('.v63a-day[aria-pressed=true]');b?.focus({preventScroll:true});v12el('calendar').querySelector('.v63a-selected')?.scrollIntoView({block:'start'});}
-const v65progressBase=v58progress;
-v58progress=function(){
- v65progressBase();const e=v12el('progress'),head=e.firstElementChild,tabs=e.querySelector('.v61evTabs');
- head.classList.add('v65progress-card');e.insertAdjacentHTML('afterbegin',v65title('progress'));
- head.querySelector('h2')?.remove();head.querySelector('.v58filters')?.classList.add('v65period');
- if(tabs)head.before(tabs);
- const rows=v61evRows({includeStandalone:true}).filter(x=>x.status!=='planned');
- const totals=personalStats(v59periodStart(shDate())),[amount,label]=v71CycleTime(totals),stats=head.querySelector('.stats');
- if(stats){stats.classList.add('v65metrics');stats.insertAdjacentHTML('beforeend',`<div class="stat"><b>${amount}</b><span>${label}</span></div>`);}
- if(totals.ms&&totals.runOnly)head.insertAdjacentHTML('beforeend',v71CycleTimeNote({...totals,standalone:0}));
- if(v58view==='Resumo'){
-  const last=[...e.querySelectorAll('.panel')].find(x=>x.querySelector('h3')?.textContent==='Último treino registado');
-  if(last&&!rows.length)last.insertAdjacentHTML('beforeend',`<button class="button secondary" onclick="v58view='Histórico';v61evFilter='planned';v58progress()">Escolher treino para registar</button>`);
-  const goals=[...e.querySelectorAll('.panel')].find(x=>x.querySelector('h3')?.textContent==='Objetivos');
-  const i=v12races().findIndex(x=>v60raceKey(x)==='cascais');
-  if(goals)goals.insertAdjacentHTML('beforeend',`<div class="v65goals-links">${i>=0?`<button class="button secondary" onclick="v60raceOpen(${i})">Ficha de Cascais</button>`:''}<button class="button secondary" onclick="go('v60hyrox')">Abrir HYROX</button></div>`);
- }
-};
 const V65_SUBS=new Set(['races12','v60hyrox','timerplus','nutrition','wellness','shoes','expenses','tools','find13','media','music12','video12','news12','cultureplus','archive','settings']);
 function v65decorate(k){
  if(!V65_SUBS.has(k))return;
@@ -2568,7 +2633,7 @@ async function v65checkVersion(){
   const value=doc.querySelector('meta[name="hybrid-version"]')?.content;
   if(!/^\d+$/.test(value||''))throw Error('version unknown');
   const latest=Number(value);
-  m.textContent=latest>V71_VERSION?'A V'+latest+' já está online. Fecha e volta a abrir a app com internet.':latest<V71_VERSION?'A versão online é anterior à que estás a usar.':'A V'+V71_VERSION+' é a versão publicada neste endereço.';
+  m.textContent=latest>V72_VERSION?'A V'+latest+' já está online. Fecha e volta a abrir a app com internet.':latest<V72_VERSION?'A versão online é anterior à que estás a usar.':'A V'+V72_VERSION+' é a versão publicada neste endereço.';
  }catch{m.textContent='Não consegui confirmar a versão online. Os teus dados não foram alterados.';}
  finally{btn.disabled=false;}
 }
@@ -2583,7 +2648,7 @@ function v65settings(e){
  e.insertAdjacentHTML('afterbegin',v65title('settings',v65back()));
  if(data)e.querySelector('.v65mast').after(data);
  if(screen&&data)data.after(screen);
- const update=`<article class="panel v65update"><h3>Versão e atualização</h3><div class="v65section-head"><p class="muted small">Versão ${V71_VERSION}</p><button class="button secondary" id="v65-check-update" onclick="v65checkVersion()">Procurar atualização</button></div><p class="small" role="status" id="v65-version-msg"></p></article>`;
+ const update=`<article class="panel v65update"><h3>Versão e atualização</h3><div class="v65section-head"><p class="muted small">Versão ${V72_VERSION}</p><button class="button secondary" id="v65-check-update" onclick="v65checkVersion()">Procurar atualização</button></div><p class="small" role="status" id="v65-version-msg"></p></article>`;
  e.insertAdjacentHTML('beforeend',update);e.append(details);
 }
 function v65racePage(){
@@ -3099,8 +3164,8 @@ const v68EvBaseProgress=v58progress;
 v58progress=function(){
  v68EvBaseProgress();
  const root=v12el('progress');if(!root)return;
- const top=root.firstElementChild,button='<button type="button" class="button" onclick="v68OpenRun()">Registar corrida</button>';
- top?.insertAdjacentHTML('beforeend',`<div class="v60actions">${button}</div><p id="v68RunStatus" role="status" class="small"></p>`);
+ const top=root.querySelector('.v72e-note'),button='<button type="button" class="button" onclick="v68OpenRun()">Registar corrida</button>';
+
  if(v68RunEdit!==null)top?.insertAdjacentHTML('afterend',v68RunForm(v68RunEdit==='new'?null:v68Runs()[v68RunEdit]));
  if(v58view==='Gráficos'){
    for(const p of root.querySelectorAll('p'))if(/Regista uma distância|Ainda sem tempos de corrida válidos/.test(p.textContent))p.insertAdjacentHTML('afterend',button);
@@ -3114,7 +3179,7 @@ v58progress=function(){
  const matches=v71ExtraRuns(v59periodStart(shDate())).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]);
  if(!matches.length)return;
  if(!['all','complete'].includes(v61evFilter))return;
- root.querySelector('.v61evTabs')?.insertAdjacentHTML('afterend',`<details class="panel v68-run-log" open><summary>Corridas registadas fora do plano · ${matches.length}</summary>${matches.map(([x,i])=>{
+ (root.querySelector('#v68RunForm')||top)?.insertAdjacentHTML('afterend',`<details class="panel v68-run-log" open><summary>Corridas registadas fora do plano · ${matches.length}</summary>${matches.map(([x,i])=>{
   const pace=v61evPace(x.runMs,x.km),shoe=v68ActiveShoe(x.shoe);
   return `<div class="v58line v68-logrow"><div><b>${esc(v68RunLabel(x.kind))} · ${v58num(x.km)} km</b><small>${v61evDay(x.date)}${shoe?' · '+esc(shoe.name):''}</small><small>${x.runMs?'Só corrida '+gymFmt(x.runMs):'Tempo de corrida não indicado'}${x.totalMs?' · Sessão '+gymFmt(x.totalMs):''}${pace?' · '+v61evPaceLabel(pace):''}</small>${x.note?`<small>${esc(x.note)}</small>`:''}</div><div class="v60actions"><button type="button" class="button secondary v58small" onclick="v68OpenRun(${i})">Editar</button><button type="button" class="button secondary v58small" onclick="v68RemoveRun(${i})">Eliminar</button></div></div>`;
  }).join('')}</details>`);
@@ -3543,5 +3608,94 @@ renderArchive=function(){
  }).join('');
  if(V65_SUBS.has('archive'))v65decorate('archive');
 };
+
+
+/* V72 workout layouts: historical block/step keys stay attached to their original content.
+   New blocks are derived in place, with no change to workout IDs or dates. */
+const v72OriginalPlan=new Map(),v72NewPlan=new Map(),v72Models=new Map(),v72LegacyItems=new Map();
+const V72_CORE=[
+ ['Dead bug — 10 por lado','Prancha lateral no chão — 25 s por lado'],
+ ['Bird dog — 10 por lado','Prancha frontal no chão — 30 s'],
+ ['Shoulder taps no chão — 10 por lado','Ponte de glúteos no chão — 12 repetições'],
+ ['Dead bug com toque do calcanhar no chão — 10 por lado','Prancha frontal no chão — 30 s'],
+ ['Bird dog — 10 por lado','Crunch invertido no chão — 10 repetições'],
+ ['Shoulder taps no chão — 10 por lado','Prancha lateral no chão — 25 s por lado'],
+ ['Dead bug — 10 por lado','Ponte de glúteos no chão — 12 repetições'],
+ ['Bird dog — 10 por lado','Shoulder taps no chão — 10 por lado']
+];
+function v72PlanRecords(p){
+ const id=p.id,s=state,g=s.guided23,prefix=id+':';
+ if(g?.active?.id===id||s.parked44?.[id]?.g||s.gymTimer?.id===id||s.extra?.live?.id===id)return true;
+ if(s.manualWorkout71?.[id]||String(s.notes?.[id]||'').trim()||Object.keys(s.metrics?.[id]||{}).length)return true;
+ if(g?.history?.some?.(x=>x?.id===id)||s.personal?.sessions?.some?.(x=>x?.id===id))return true;
+ return Object.keys(s.done||{}).some(k=>k.startsWith(prefix))||Object.keys(s.seriesV11||{}).some(k=>k.startsWith(prefix))||
+   Boolean(s.weekArchive?.[p.week]?.sessions?.some?.(x=>x?.id===id&&(x.complete||['complete','partial','manual'].includes(x.status)||Object.keys(x.metrics||{}).length||String(x.notes||'').trim())));
+}
+function v72PlanIsNew(p){
+ if(!p||!v72NewPlan.has(p.id))return false;
+ if(state.v72PlanLayout?.[p.id]===72)return true;
+ return dateFor(p)>=shDate()&&!v72PlanRecords(p);
+}
+function v72PinPlan(p){
+ if(v72PlanIsNew(p)){if(!state.v72PlanLayout||typeof state.v72PlanLayout!=='object'||Array.isArray(state.v72PlanLayout))state.v72PlanLayout={};state.v72PlanLayout[p.id]=72;}
+}
+function v72Light(g,p){return v72PlanIsNew(p)||g?.layout72===72?V72_LIGHT:V61LIGHT;}
+const V72_LIGHT=V61LIGHT.slice(0,-1);
+const v72CoreBlock=/\bCORE\b/i,v72FinalCool=/\bRETORNO\s+(?:À|A)\s+CALMA\b/i;
+let v72CoreN=0;
+for(const p of PLAN){
+ const original=p.blocks;
+ let blocks=original.slice(),core=p.blocks.findIndex(b=>v72CoreBlock.test(b.title)&&b.exercises.some(e=>/^\d+\s+rondas\s*:/i.test(e)));
+ if(core>=0){
+  const pair=V72_CORE[v72CoreN++%V72_CORE.length],b=blocks[core];
+  // Retain original rondas, exercise line indices, and rest.
+  blocks[core]={...b,exercises:b.exercises.map(e=>e.replace(/^(\d+\s+rondas\s*:\s*).+$/i,(_,dose)=>dose+pair.join(' + ')))};
+ }
+ if(blocks.length&&v72FinalCool.test(blocks.at(-1).title)){
+  const lost=blocks.pop(),notes=lost.exercises.flatMap(e=>{
+   if(/^Prioridade:/i.test(e))return [e];
+   const caution=e.match(/\b(?:Sem progressivos ou força\.|não acrescentar força ou HYROX\.)/i);
+   return caution?[caution[0][0].toUpperCase()+caution[0].slice(1)]:[];
+  });
+  // Remove a stale reference to the deleted extra section, without changing the programmed main dose.
+  blocks=blocks.map(b=>{
+   const exercises=b.exercises.map(e=>e.replace(/incluindo aquecimento e retorno\b/gi,'incluindo aquecimento'));
+   return exercises.some((e,i)=>e!==b.exercises[i])?{...b,exercises}:b;
+  });
+  if(notes.length&&blocks.length){
+   const b=blocks.at(-1),exercises=b.exercises.slice();
+   if(exercises.length){
+    const note=notes.join(' '),i=exercises.length-1;
+    exercises[i]=exercises[i].replace(/[.\s]+$/,'')+'. '+note;
+    blocks[blocks.length-1]={...b,exercises};
+   }
+  }
+ }
+ if(blocks.length===original.length&&blocks.every((b,i)=>b===original[i]))continue;
+ v72OriginalPlan.set(p.id,original);v72NewPlan.set(p.id,blocks);
+ Object.defineProperty(p,'blocks',{enumerable:true,configurable:true,get(){return v72PlanIsNew(p)?blocks:original;}});
+}
+const v72Model33Base=model33;
+model33=function(p){
+ const b=p.blocks;
+ if(v72Models.get(p.id)!==b){v72Models.set(p.id,b);engine33.cache.delete(p.id);}
+ return v72Model33Base(p);
+};
+const v72Model25Base=v25base;
+v25base=function(p){
+ const b=p.blocks;
+ if(v72LegacyItems.get(p.id)!==b){v72LegacyItems.set(p.id,b);v25cache.delete(p.id);}
+ return v72Model25Base(p);
+};
+/* Light variants lose their dedicated cool-down even on planned days with no matching base-plan block. */
+const v72StartRegular=v61start;
+v61start=function(id,mode='plan'){
+ const p=PLAN[id],existing=state.guided23?.active?.id===id?state.guided23.active:state.parked44?.[id]?.g;
+ const isFreshLight=!existing&&p&&mode==='light'&&dateFor(p)>=shDate()&&!v72PlanRecords(p);
+ v72StartRegular(id,mode);
+ const g=state.guided23?.active;
+ if(isFreshLight&&g?.id===id&&g.v61mode==='light'&&g.layout72!==72){g.layout72=72;save();render();}
+};
+render();
 
 </script></body></html>
