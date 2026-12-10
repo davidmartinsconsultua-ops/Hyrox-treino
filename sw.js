@@ -1,7 +1,7 @@
-const CACHE='david-hybrid-b18-v76';
+const CACHE='david-hybrid-b18-v78';
 const APP=new URL(self.registration.scope);
 const START=new URL('index.html',APP).href;
-const ASSETS=new Set([START,...['manifest.webmanifest','manifest.webmanifest?v=76','icon-192.png','icon-192.png?v=5','icon-512.png','icon-512.png?v=5'].map(x=>new URL(x,APP).href)]);
+const ASSETS=new Set([START,...['manifest.webmanifest','manifest.webmanifest?v=78','icon-192.png','icon-192.png?v=5','icon-512.png','icon-512.png?v=5'].map(x=>new URL(x,APP).href)]);
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
