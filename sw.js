@@ -1,11 +1,12 @@
-const CACHE='david-hybrid-b18-v80';
+const CACHE='david-hybrid-b18-v81';
 const APP=new URL(self.registration.scope);
 const START=new URL('index.html',APP).href;
-const ASSETS=new Set([START,...['manifest.webmanifest','manifest.webmanifest?v=80','icon-192.png','icon-192.png?v=5','icon-512.png','icon-512.png?v=5'].map(x=>new URL(x,APP).href)]);
+const ASSETS=new Set([START,...['manifest.webmanifest','manifest.webmanifest?v=81','icon-192.png','icon-192.png?v=5','icon-512.png','icon-512.png?v=5'].map(x=>new URL(x,APP).href)]);
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- await cache.addAll([...ASSETS].map(url=>new Request(url,{cache:'reload'})));
+ await cache.addAll([START,new URL('manifest.webmanifest',APP).href].map(url=>new Request(url,{cache:'reload'})));
+ await Promise.all([...ASSETS].filter(url=>url!==START&&url!==new URL('manifest.webmanifest',APP).href).map(url=>cache.add(new Request(url,{cache:'reload'})).catch(()=>{}))); 
  await self.skipWaiting();
 })()));
 
