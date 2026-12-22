@@ -1,12 +1,12 @@
-const CACHE='david-hybrid-b18-v89';
+const CACHE='david-hybrid-b18-v90';
 const APP=new URL(self.registration.scope);
-const START=new URL('index.html',APP).href;
-const ASSETS=new Set([START,...['manifest.webmanifest','manifest.webmanifest?v=89','icon-192.png','icon-192.png?v=5','icon-512.png','icon-512.png?v=5'].map(x=>new URL(x,APP).href)]);
+const ASSETS=new Set(['index.html','manifest.webmanifest','icon-192.png','icon-512.png']);
+const href=name=>new URL(name,APP).href;
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- await cache.addAll([START,new URL('manifest.webmanifest',APP).href].map(url=>new Request(url,{cache:'reload'})));
- await Promise.all([...ASSETS].filter(url=>url!==START&&url!==new URL('manifest.webmanifest',APP).href).map(url=>cache.add(new Request(url,{cache:'reload'})).catch(()=>{}))); 
+ try{await cache.addAll([...ASSETS].map(name=>new Request(href(name),{cache:'reload'})));}
+ catch(error){await caches.delete(CACHE);throw error;}
  await self.skipWaiting();
 })()));
 
@@ -16,22 +16,24 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim();
 })()));
 
+function cached(name){return caches.open(CACHE).then(cache=>cache.match(href(name)));}
+async function navigation(request){
+ try{
+  const response=await fetch(request);
+  if(response.ok)return response;
+  if(response.status===404||response.status>=500)return (await cached('index.html'))||response;
+  return response;
+ }catch{return (await cached('index.html'))||Response.error();}
+}
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET'||request.cache==='no-store')return;
  const url=new URL(request.url);
- if(url.origin!==APP.origin)return;
- if(request.mode==='navigate'&&(url.pathname===APP.pathname||url.pathname===new URL(START).pathname)){
-  event.respondWith((async()=>{
-   try{
-    const response=await fetch(request);
-    if(response.status<500)return response;
-    return (await (await caches.open(CACHE)).match(START))||response;
-   }catch{
-    return (await (await caches.open(CACHE)).match(START))||Response.error();
-   }
-  })());
- }else if(request.mode!=='navigate'&&ASSETS.has(url.href)){
-  event.respondWith((async()=>await (await caches.open(CACHE)).match(url.href)||fetch(request))());
+ if(url.origin!==APP.origin||!url.pathname.startsWith(APP.pathname))return;
+ const name=url.pathname.slice(APP.pathname.length);
+ if(request.mode==='navigate'&&(name===''||name==='index.html')){
+  event.respondWith(navigation(request));
+ }else if(request.mode!=='navigate'&&ASSETS.has(name)){
+  event.respondWith(cached(name).then(match=>match||fetch(request)));
  }
 });
