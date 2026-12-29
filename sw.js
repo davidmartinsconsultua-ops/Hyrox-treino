@@ -1,4 +1,4 @@
-const CACHE='david-hybrid-b18-v93';
+const CACHE='david-hybrid-b18-v94';
 const APP=new URL(self.registration.scope);
 const ASSETS=new Set(['index.html','manifest.webmanifest','icon-192.png','icon-512.png']);
 const href=name=>new URL(name,APP).href;
