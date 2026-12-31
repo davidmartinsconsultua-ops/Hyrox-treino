@@ -1,6 +1,6 @@
 const APP=new URL(self.registration.scope);
 const PREFIX='david-hybrid-b18:scope:'+encodeURIComponent(APP.pathname)+':';
-const CACHE=PREFIX+'v113';
+const CACHE=PREFIX+'v114';
 const ASSETS=new Set(['index.html','manifest.webmanifest','icon-192.png','icon-512.png']);
 const href=name=>new URL(name,APP).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
